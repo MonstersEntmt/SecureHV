@@ -1,0 +1,134 @@
+#pragma once
+
+#include <arch/stdint.h>
+
+typedef __arch_int8_t        int8_t;
+typedef __arch_int16_t       int16_t;
+typedef __arch_int32_t       int32_t;
+typedef __arch_int64_t       int64_t;
+typedef __arch_int_fast8_t   int_fast8_t;
+typedef __arch_int_fast16_t  int_fast16_t;
+typedef __arch_int_fast32_t  int_fast32_t;
+typedef __arch_int_fast64_t  int_fast64_t;
+typedef __arch_int_least8_t  int_least8_t;
+typedef __arch_int_least16_t int_least16_t;
+typedef __arch_int_least32_t int_least32_t;
+typedef __arch_int_least64_t int_least64_t;
+typedef __arch_intmax_t      intmax_t;
+typedef __arch_intptr_t      intptr_t;
+
+typedef __arch_uint8_t        uint8_t;
+typedef __arch_uint16_t       uint16_t;
+typedef __arch_uint32_t       uint32_t;
+typedef __arch_uint64_t       uint64_t;
+typedef __arch_uint_fast8_t   uint_fast8_t;
+typedef __arch_uint_fast16_t  uint_fast16_t;
+typedef __arch_uint_fast32_t  uint_fast32_t;
+typedef __arch_uint_fast64_t  uint_fast64_t;
+typedef __arch_uint_least8_t  uint_least8_t;
+typedef __arch_uint_least16_t uint_least16_t;
+typedef __arch_uint_least32_t uint_least32_t;
+typedef __arch_uint_least64_t uint_least64_t;
+typedef __arch_uintmax_t      uintmax_t;
+typedef __arch_uintptr_t      uintptr_t;
+
+#define INT8_C(X)    __ARCH_INT8_C(X)
+#define INT16_C(X)   __ARCH_INT16_C(X)
+#define INT32_C(X)   __ARCH_INT32_C(X)
+#define INT64_C(X)   __ARCH_INT64_C(X)
+#define INTMAX_C(X)  __ARCH_INTMAX_C(X)
+#define UINT8_C(X)   __ARCH_UINT8_C(X)
+#define UINT16_C(X)  __ARCH_UINT16_C(X)
+#define UINT32_C(X)  __ARCH_UINT32_C(X)
+#define UINT64_C(X)  __ARCH_UINT64_C(X)
+#define UINTMAX_C(X) __ARCH_UINTMAX_C(X)
+
+#define INT8_WIDTH        __ARCH_INT8_WIDTH
+#define INT16_WIDTH       __ARCH_INT16_WIDTH
+#define INT32_WIDTH       __ARCH_INT32_WIDTH
+#define INT64_WIDTH       __ARCH_INT64_WIDTH
+#define INT_FAST8_WIDTH   __ARCH_INT_FAST8_WIDTH
+#define INT_FAST16_WIDTH  __ARCH_INT_FAST16_WIDTH
+#define INT_FAST32_WIDTH  __ARCH_INT_FAST32_WIDTH
+#define INT_FAST64_WIDTH  __ARCH_INT_FAST64_WIDTH
+#define INT_LEAST8_WIDTH  __ARCH_INT_LEAST8_WIDTH
+#define INT_LEAST16_WIDTH __ARCH_INT_LEAST16_WIDTH
+#define INT_LEAST32_WIDTH __ARCH_INT_LEAST32_WIDTH
+#define INT_LEAST64_WIDTH __ARCH_INT_LEAST64_WIDTH
+#define INTMAX_WIDTH      __ARCH_INTMAX_WIDTH
+#define INTPTR_WIDTH      __ARCH_INTPTR_WIDTH
+
+#define UINT8_WIDTH        __ARCH_UINT8_WIDTH
+#define UINT16_WIDTH       __ARCH_UINT16_WIDTH
+#define UINT32_WIDTH       __ARCH_UINT32_WIDTH
+#define UINT64_WIDTH       __ARCH_UINT64_WIDTH
+#define UINT_FAST8_WIDTH   __ARCH_UINT_FAST8_WIDTH
+#define UINT_FAST16_WIDTH  __ARCH_UINT_FAST16_WIDTH
+#define UINT_FAST32_WIDTH  __ARCH_UINT_FAST32_WIDTH
+#define UINT_FAST64_WIDTH  __ARCH_UINT_FAST64_WIDTH
+#define UINT_LEAST8_WIDTH  __ARCH_UINT_LEAST8_WIDTH
+#define UINT_LEAST16_WIDTH __ARCH_UINT_LEAST16_WIDTH
+#define UINT_LEAST32_WIDTH __ARCH_UINT_LEAST32_WIDTH
+#define UINT_LEAST64_WIDTH __ARCH_UINT_LEAST64_WIDTH
+#define UINTMAX_WIDTH      __ARCH_UINTMAX_WIDTH
+#define UINTPTR_WIDTH      __ARCH_UINTPTR_WIDTH
+
+#define INT8_MIN        __ARCH_INT8_MIN
+#define INT16_MIN       __ARCH_INT16_MIN
+#define INT32_MIN       __ARCH_INT32_MIN
+#define INT64_MIN       __ARCH_INT64_MIN
+#define INT_FAST8_MIN   __ARCH_INT_FAST8_MIN
+#define INT_FAST16_MIN  __ARCH_INT_FAST16_MIN
+#define INT_FAST32_MIN  __ARCH_INT_FAST32_MIN
+#define INT_FAST64_MIN  __ARCH_INT_FAST64_MIN
+#define INT_LEAST8_MIN  __ARCH_INT_LEAST8_MIN
+#define INT_LEAST16_MIN __ARCH_INT_LEAST16_MIN
+#define INT_LEAST32_MIN __ARCH_INT_LEAST32_MIN
+#define INT_LEAST64_MIN __ARCH_INT_LEAST64_MIN
+#define INTMAX_MIN      __ARCH_INTMAX_MIN
+#define INTPTR_MIN      __ARCH_INTPTR_MIN
+
+#define UINT8_MIN        __ARCH_UINT8_MIN
+#define UINT16_MIN       __ARCH_UINT16_MIN
+#define UINT32_MIN       __ARCH_UINT32_MIN
+#define UINT64_MIN       __ARCH_UINT64_MIN
+#define UINT_FAST8_MIN   __ARCH_UINT_FAST8_MIN
+#define UINT_FAST16_MIN  __ARCH_UINT_FAST16_MIN
+#define UINT_FAST32_MIN  __ARCH_UINT_FAST32_MIN
+#define UINT_FAST64_MIN  __ARCH_UINT_FAST64_MIN
+#define UINT_LEAST8_MIN  __ARCH_UINT_LEAST8_MIN
+#define UINT_LEAST16_MIN __ARCH_UINT_LEAST16_MIN
+#define UINT_LEAST32_MIN __ARCH_UINT_LEAST32_MIN
+#define UINT_LEAST64_MIN __ARCH_UINT_LEAST64_MIN
+#define UINTMAX_MIN      __ARCH_UINTMAX_MIN
+#define UINTPTR_MIN      __ARCH_UINTPTR_MIN
+
+#define INT8_MAX        __ARCH_INT8_MAX
+#define INT16_MAX       __ARCH_INT16_MAX
+#define INT32_MAX       __ARCH_INT32_MAX
+#define INT64_MAX       __ARCH_INT64_MAX
+#define INT_FAST8_MAX   __ARCH_INT_FAST8_MAX
+#define INT_FAST16_MAX  __ARCH_INT_FAST16_MAX
+#define INT_FAST32_MAX  __ARCH_INT_FAST32_MAX
+#define INT_FAST64_MAX  __ARCH_INT_FAST64_MAX
+#define INT_LEAST8_MAX  __ARCH_INT_LEAST8_MAX
+#define INT_LEAST16_MAX __ARCH_INT_LEAST16_MAX
+#define INT_LEAST32_MAX __ARCH_INT_LEAST32_MAX
+#define INT_LEAST64_MAX __ARCH_INT_LEAST64_MAX
+#define INTMAX_MAX      __ARCH_INTMAX_MAX
+#define INTPTR_MAX      __ARCH_INTPTR_MAX
+
+#define UINT8_MAX        __ARCH_UINT8_MAX
+#define UINT16_MAX       __ARCH_UINT16_MAX
+#define UINT32_MAX       __ARCH_UINT32_MAX
+#define UINT64_MAX       __ARCH_UINT64_MAX
+#define UINT_FAST8_MAX   __ARCH_UINT_FAST8_MAX
+#define UINT_FAST16_MAX  __ARCH_UINT_FAST16_MAX
+#define UINT_FAST32_MAX  __ARCH_UINT_FAST32_MAX
+#define UINT_FAST64_MAX  __ARCH_UINT_FAST64_MAX
+#define UINT_LEAST8_MAX  __ARCH_UINT_LEAST8_MAX
+#define UINT_LEAST16_MAX __ARCH_UINT_LEAST16_MAX
+#define UINT_LEAST32_MAX __ARCH_UINT_LEAST32_MAX
+#define UINT_LEAST64_MAX __ARCH_UINT_LEAST64_MAX
+#define UINTMAX_MAX      __ARCH_UINTMAX_MAX
+#define UINTPTR_MAX      __ARCH_UINTPTR_MAX
