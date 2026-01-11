@@ -1,10 +1,10 @@
 #include "Entry.h"
-
-#include <ArchEntry.h>
+#include "Log.h"
+#include "Panic.h"
 
 void Entry(void)
 {
-	ArchPreInit();
-
-	ArchPostInit();
+	LogInfo("Entry: Starting up");
+    
+    HVPanic(HVPanicBadBoot, "Not implemented");
 }

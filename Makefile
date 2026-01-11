@@ -1,4 +1,15 @@
 .SILENT:
+.SECONDEXPANSION:
+MAKEFLAGS += --output-sync=target
+MAKESAFE  := $(MAKE)
+
+PROGRESS_SH := ./Build/Progress.sh
+
+ifneq ($(words $(MAKECMDGOALS)), 1)
+.DEFAULT_GOAL = all
+%:
+	$(MAKE) $@ --no-print-directory -rRf $(firstword $(MAKEFILE_LIST))
+else
 
 CONFIG ?= dist
 ARCH   ?= x86_64
@@ -7,56 +18,54 @@ CC  := clang
 CXX := clang++
 LD  := ld.lld
 
-QEMU_ARGS  :=
-QEMU_FILES :=
-BOOT_FILES :=
+BINDIR := Bin/$(CONFIG)-$(ARCH)
+OBJDIR := Bin/Int-$(CONFIG)-$(ARCH)
 
-BINDIR := Bin/$(CONFIG)-$(ARCH)/
-OBJDIR := Bin/Int-$(CONFIG)-$(ARCH)/
+OUTPUT_DIRS      :=
+DEFINITION_FILES :=
 
-include Arch/$(ARCH).mk
+ifeq ($(CONFIG), debug)
+CONFIG_CFLAGS     := -O0 -g -DBUILD_CONFIG=BUILD_CONFIG_DEBUG
+CONFIG_CXXFLAGS   := -O0 -g -DBUILD_CONFIG=BUILD_CONFIG_DEBUG
+CONFIG_NASMFLAGS  := -O0 -gdwarf -DBUILD_CONFIG=BUILD_CONFIG_DEBUG
+CONFIG_LDCXXFLAGS :=
+CONFIG_LDFLAGS    :=
+CONFIG_QEMUARGS   := -debugcon stdio
+else ifeq ($(CONFIG), release)
+CONFIG_CFLAGS     := -O3 -g -DBUILD_CONFIG=BUILD_CONFIG_RELEASE
+CONFIG_CXXFLAGS   := -O3 -g -DBUILD_CONFIG=BUILD_CONFIG_RELEASE
+CONFIG_NASMFLAGS  := -Ox -gdwarf -DBUILD_CONFIG=BUILD_CONFIG_RELEASE
+CONFIG_LDCXXFLAGS :=
+CONFIG_LDFLAGS    :=
+CONFIG_QEMUARGS   := -debugcon stdio
+else ifeq ($(CONFIG), dist)
+CONFIG_CFLAGS     := -O3 -DBUILD_CONFIG=BUILD_CONFIG_DIST
+CONFIG_CXXFLAGS   := -O3 -DBUILD_CONFIG=BUILD_CONFIG_DIST
+CONFIG_NASMFLAGS  := -Ox -DBUILD_CONFIG=BUILD_CONFIG_DIST
+CONFIG_LDCXXFLAGS :=
+CONFIG_LDFLAGS    :=
+CONFIG_QEMUARGS   :=
+endif
 
-include HV/make.mk
+include Build/$(ARCH).mk
+include Build/Progress.mk
+
 include Tools/make.mk
+include HV/make.mk
+include Build/Boot.mk
+
+-include $(DEFINITION_FILES)
+
+$(sort $(OUTPUT_DIRS)):
+	mkdir -p $@
 
 .PHONY: clean
 clean:
-	rm -r $(BINDIR)
-	rm -r $(OBJDIR)
-
-BOOT_FILES += $(BINDIR)/UEFI/hyper.cfg
-$(BINDIR)/UEFI/hyper.cfg: BootFiles/hyper.cfg
-	mkdir -p $(dir $@)
-	cp -T $< $@
-	echo Copied hyper.cfg
-
-QEMU_FILES += $(BINDIR)/BootFiles/Drive.img
-$(BINDIR)/BootFiles/Drive.img: Tools/ImgGen HV $(BOOT_FILES)
-	mkdir -p $(dir $@)
-	$(IMGGEN) \
-		--output path=$@ size=128MiB \
-		--partition start=, end=+32MiB type=EF00 'name=EFI Partition' \
-		--partition start=, end=. type=3625e183-39ad-4243-b418-086ab07b27c1 'name=Host Partition' \
-		--format partition=1 type=FAT \
-		--copy partition=1 from=$(BINDIR)/UEFI/ to=/
-	echo Image Generated Drive.img
-
-.PHONY: Drive.img
-Drive.img: $(BINDIR)/BootFiles/Drive.img
+	rm -rf $(BINDIR)
+	rm -rf $(OBJDIR)
 
 .PHONY: all configure
-all: HV Tools Drive.img
+all: HV Drive.img
 configure: all
 
-QEMU_ARGS += -drive format=raw,file=$(BINDIR)/BootFiles/Drive.img
-QEMU_ARGS += -net none
-QEMU_ARGS += --vga vmware -m 128M -smp sockets=1,cpus=4,maxcpus=4,cores=4,threads=1 -s -S
-ifeq ($(CONFIG), debug)
-QEMU_ARGS += -debugcon stdio
-else ifeq ($(CONFIG), release)
-QEMU_ARGS += -debugcon stdio
 endif
-
-.PHONY: run
-run: $(QEMU_FILES)
-	$(QEMU) $(QEMU_ARGS)

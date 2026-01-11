@@ -1,9 +1,12 @@
 #include "Panic.h"
 #include "Log.h"
 
-void HVPanic(enum HVPanicReason reason, const char* format, ...)
+extern void CPUHalt(void);
+
+void HVPanic(enum HVPanicReason reason, const char* message)
 {
-    LogCritical("PANIC", "PANIC!!!");
+	LogCritical(message);
+
 	while (true)
 		CPUHalt();
 }

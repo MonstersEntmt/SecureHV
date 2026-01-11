@@ -2,34 +2,32 @@
 
 enum LogSeverity
 {
-	LogSeverityInfo,
+	LogSeverityInfo = 0,
 	LogSeverityDebug,
 	LogSeverityWarn,
 	LogSeverityError,
-	LogSeverityCritical
+	LogSeverityCritical,
 };
 
-void LogInit();
+void Log(enum LogSeverity severity, const char* message);
 
-void Log(enum LogSeverity severity, const char* id, const char* message);
-
-static inline void LogInfo(const char* id, const char* message)
+static inline void LogInfo(const char* message)
 {
-	Log(LogSeverityInfo, id, message);
+    Log(LogSeverityInfo, message);
 }
-static inline void LogDebug(const char* id, const char* message)
+static inline void LogDebug(const char* message)
 {
-	Log(LogSeverityDebug, id, message);
+    Log(LogSeverityDebug, message);
 }
-static inline void LogWarn(const char* id, const char* message)
+static inline void LogWarn(const char* message)
 {
-	Log(LogSeverityWarn, id, message);
+    Log(LogSeverityWarn, message);
 }
-static inline void LogError(const char* id, const char* message)
+static inline void LogError(const char* message)
 {
-	Log(LogSeverityError, id, message);
+    Log(LogSeverityError, message);
 }
-static inline void LogCritical(const char* id, const char* message)
+static inline void LogCritical(const char* message)
 {
-	Log(LogSeverityCritical, id, message);
+    Log(LogSeverityCritical, message);
 }

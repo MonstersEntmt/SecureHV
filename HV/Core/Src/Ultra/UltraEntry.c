@@ -1,18 +1,14 @@
 #include "Ultra/UltraEntry.h"
-#include "Build.h"
+#include "Entry.h"
 #include "Log.h"
 #include "Panic.h"
 
-#if BUILD_IS_ARCH_X86_64
-	#include <arch/Features.h>
-#endif
-
 void UltraEntry(struct ultra_boot_context* bootContext, uint32_t magic)
 {
-#if BUILD_IS_ARCH_X86_64
-	ArchDetectAndEnableFeatures();
-#endif
+	if (!bootContext)
+		HVPanic(HVPanicBadBoot, "UltraEntry bootContext is null!");
 
-	LogInfo("UltraEntry", "Hmm, does this work?");
-	CPUHalt();
+	LogInfo("UltraEntry: Early start");
+
+	Entry();
 }

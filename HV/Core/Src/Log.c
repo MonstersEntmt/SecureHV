@@ -1,51 +1,19 @@
 #include "Log.h"
+#include <DebugCon.h>
 
-#include "Build.h"
-
-#include <stdint.h>
-#include <stdio.h>
-
-static const char* const LOG_SEVERITY_STRS[] = {
-	"Info",
-	"Debug",
-	"Warn",
-	"Error",
-	"Critical",
-};
-
-void LogInit()
+void Log(enum LogSeverity severity, const char* message)
 {
-}
-
-void LogLock(void)
-{
-}
-
-void LogUnlock(void)
-{
-}
-
-#if BUILD_IS_CONFIG_DEBUG
-extern void DebugCon_WriteChar(char c);
-#endif
-
-void* g_LogUserdata = nullptr;
-
-bool logPutc(void* userdata, int ch)
-{
-#if BUILD_IS_CONFIG_DEBUG
-	DebugCon_WriteChar((char) ch);
-#endif
-	return true;
-}
-
-void Log(enum LogSeverity severity, const char* id, const char* message)
-{
-	uint8_t processorID = 0;
-
-	const char* severityStr = severity <= LogSeverityCritical ? LOG_SEVERITY_STRS[severity] : "Unknown";
-
-	LogLock();
-	printf("%-8s %8.8s (%02hhX): %s\n", severityStr, id, processorID, message);
-	LogUnlock();
+	switch (severity)
+	{
+	case LogSeverityInfo: DebugCon_WriteChars("[ Info ]: ", 10); break;
+	case LogSeverityDebug: DebugCon_WriteChars("[ Debug ]: ", 11); break;
+	case LogSeverityWarn: DebugCon_WriteChars("[ Warn ]: ", 10); break;
+	case LogSeverityError: DebugCon_WriteChars("[ Error ]: ", 11); break;
+	case LogSeverityCritical: DebugCon_WriteChars("[ Critical ]: ", 14); break;
+	}
+	size_t len = 0;
+	while (message[len])
+		++len;
+	DebugCon_WriteChars(message, len);
+	DebugCon_WriteChar('\n');
 }

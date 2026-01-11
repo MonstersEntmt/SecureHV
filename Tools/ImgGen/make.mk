@@ -1,25 +1,21 @@
-TOOLS_IMGGEN_CPP_SRCS := $(shell find Tools/ImgGen/Src/ -name '*.cpp')
-TOOLS_IMGGEN_CPP_OBJS := $(TOOLS_IMGGEN_CPP_SRCS:%=$(OBJDIR)/%.o)
+IMGGEN_CPP_SRCS := $(shell find ImgGen/Src/ -name '*.cpp')
+IMGGEN_CPP_OBJS := $(IMGGEN_CPP_SRCS:%=$(OBJDIR)/%.o)
 
-TOOLS_IMGGEN_CXXFLAGS   := -std=c++23 -ITools/ImgGen/Src
-TOOLS_IMGGEN_LDCXXFLAGS := #-fuse-ld=lld
+OUTPUT_DIRS += $(dir $(IMGGEN_CPP_OBJS))
+OUTPUT_DIRS += $(BINDIR)/
 
-ifeq ($(CONFIG), debug)
-TOOLS_IMGGEN_CXXFLAGS += -O0 -g -DBUILD_CONFIG=BUILD_CONFIG_DEBUG
-else ifeq ($(CONFIG), release)
-TOOLS_IMGGEN_CXXFLAGS += -O3 -g -DBUILD_CONFIG=BUILD_CONFIG_RELEASE
-else ifeq ($(CONFIG), dist)
-TOOLS_IMGGEN_CXXFLAGS += -O3 -DBUILD_CONFIG=BUILD_CONFIG_DIST
-endif
+IMGGEN_CXXFLAGS   := -std=c++23 -IImgGen/Src $(CONFIG_CXXFLAGS)
+IMGGEN_LDCXXFLAGS := $(CONFIG_LDCXXFLAGS) #-fuse-ld=lld
 
-$(TOOLS_IMGGEN_CPP_OBJS): $(OBJDIR)/%.o: %
-	mkdir -p $(dir $@)
-	$(CXX) $(TOOLS_IMGGEN_CXXFLAGS) -c -o $@ $<
-	echo Compiled $<
+DEFINITION_FILES += $(IMGGEN_CPP_OBJS:%.o=%.d)
 
-$(BINDIR)/Tools/ImgGen: $(TOOLS_IMGGEN_CPP_OBJS)
-	mkdir -p $(dir $@)
-	$(CXX) $(TOOLS_IMGGEN_LDCXXFLAGS) -o $@ $(TOOLS_IMGGEN_CPP_OBJS)
-	echo Linked $@
+$(IMGGEN_CPP_OBJS): $$(dir $$@)
+	$(CXX) $(IMGGEN_CXXFLAGS) -MMD -MP -c -o $@ $(@:$(OBJDIR)/%.o=%)
+	$(call PROGRESS,'Compiled $(@:$(OBJDIR)/%.o=%)')
 
-Tools/ImgGen: $(BINDIR)/Tools/ImgGen
+$(BINDIR)/ImgGen: $(IMGGEN_CPP_OBJS) | $$(dir $$@)
+	$(CXX) $(IMGGEN_LDCXXFLAGS) -o $@ $(IMGGEN_CPP_OBJS)
+	$(call PROGRESS,'Linked $@')
+
+.PHONY: ImgGen
+ImgGen: $(BINDIR)/ImgGen
