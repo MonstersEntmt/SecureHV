@@ -3,7 +3,11 @@ QEMU := qemu-system-x86_64
 
 QEMU_ARGS += -drive if=pflash,format=raw,readonly=on,file=BootFiles/OVMF_CODE-pure-efi.fd
 QEMU_ARGS += -drive if=pflash,format=raw,file=$(BINDIR)/BootFiles/OVMF_VARS-pure-efi.fd
+ifdef USE_KVM
+QEMU_ARGS += -cpu host -accel kvm #-cpu max
+else
 QEMU_ARGS += -cpu max
+endif
 
 OUTPUT_DIRS += $(BINDIR)/UEFI/EFI/BOOT/
 OUTPUT_DIRS += $(BINDIR)/BootFiles/

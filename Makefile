@@ -18,6 +18,8 @@ CC  := clang
 CXX := clang++
 LD  := ld.lld
 
+COMPILER_NAME := Clang
+
 BINDIR := Bin/$(CONFIG)-$(ARCH)
 OBJDIR := Bin/Int-$(CONFIG)-$(ARCH)
 
@@ -54,7 +56,9 @@ include Tools/make.mk
 include HV/make.mk
 include Build/Boot.mk
 
+ifndef SKIP_DEFINITIONS
 -include $(DEFINITION_FILES)
+endif
 
 $(sort $(OUTPUT_DIRS)):
 	mkdir -p $@

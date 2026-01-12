@@ -1,19 +1,26 @@
 #include "Log.h"
-#include <DebugCon.h>
+
+#include <stdio.h>
+
+static const char* const s_SeverityStrings[] = {
+	"Info",
+	"Debug",
+	"Warn",
+	"Error",
+	"Critical",
+};
 
 void Log(enum LogSeverity severity, const char* message)
 {
-	switch (severity)
-	{
-	case LogSeverityInfo: DebugCon_WriteChars("[ Info ]: ", 10); break;
-	case LogSeverityDebug: DebugCon_WriteChars("[ Debug ]: ", 11); break;
-	case LogSeverityWarn: DebugCon_WriteChars("[ Warn ]: ", 10); break;
-	case LogSeverityError: DebugCon_WriteChars("[ Error ]: ", 11); break;
-	case LogSeverityCritical: DebugCon_WriteChars("[ Critical ]: ", 14); break;
-	}
-	size_t len = 0;
-	while (message[len])
-		++len;
-	DebugCon_WriteChars(message, len);
-	DebugCon_WriteChar('\n');
+	const char* severityStr = severity >= 0 && severity <= LogSeverityCritical ? s_SeverityStrings[severity] : "Unknown";
+	printf("[%-8s]: %s\n", severityStr, message);
+}
+
+void LogFormattedV(enum LogSeverity severity, const char* format, va_list vlist)
+{
+	const char* severityStr = severity >= 0 && severity <= LogSeverityCritical ? s_SeverityStrings[severity] : "Unknown";
+	va_list     vlist2;
+	va_copy(vlist2, vlist);
+	printf("[%-8s]: %Ls\n", severityStr, format, (va_list*) &vlist2);
+	va_end(vlist2);
 }
