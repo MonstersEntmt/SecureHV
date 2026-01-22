@@ -1,0 +1,2802 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<root>
+	<leafs>
+		<leaf id="0x0" name="Maximum Input for Basic CPUID and Vendor ID">
+			<desc>For the maximum extended leaf number, check leaf 0x80000000.</desc>
+			<vendor name="Intel" />
+			<vendor name="AMD" />
+			<vendor name="Transmeta" />
+			<subleaf id="0x0" name="Maximum Input for Basic CPUID and Vendor ID">
+				<desc>
+					Returns the higest value the CPUID recognizes for returning basic processor information.
+					The value is returned in the EAX register and is processor specific.
+
+					A vendor identification string is also returned in EBX, EDX, and ECX. For Intel processors,
+					the string is "GenuineIntel" and is expressed:
+					EBX := 756e6547h (* "Genu", with G in the low eight bits of BL *)
+					EDX := 49656e69h (* "ineI", with i in the low eight bits of DL *)
+					ECX := 6c65746eh (* "ntel", with n in the low eight bits of CL *)
+				</desc>
+				<eax>
+					<field name="MAX_STD_LEAF" start="0" bits="32" desc="Highest standard CPUID leaf" />
+				</eax>
+				<ebx>
+					<field name="CPU_VENDORID_0" start="0" bits="32" type="string" desc="CPU vendor ID string bytes 0 - 3" />
+				</ebx>
+				<ecx>
+					<field name="CPU_VENDORID_2" start="0" bits="32" type="string" desc="CPU vendor ID string bytes 8 - 11" />
+				</ecx>
+				<edx>
+					<field name="CPU_VENDORID_1" start="0" bits="32" type="string" desc="CPU vendor ID string bytes 4 - 7" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x1" name="Version and Features">
+			<desc>Returns type, family, model, stepping, and feature information.</desc>
+			<subleaf id="0x0" name="Version and Features">
+				<desc>Returns type, family, model, stepping, and feature information.</desc>
+				<eax>
+					<field name="STEPPING" start="0" bits="4" desc="Stepping ID">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="BASE_MODEL" start="4" bits="4" desc="Base CPU model ID">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="BASE_FAMILY_ID" start="8" bits="4" desc="Base CPU family ID">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="CPU_TYPE" start="12" bits="2" desc="CPU type">
+						<vendor name="Intel" />
+						<vendor name="Transmeta" />
+						<value id="0x0" name="ORIGINAL_OEM_PROCESSOR" desc="Original OEM Processor" />
+						<value id="0x1" name="INTEL_OVERDRIVE_PROCESSOR" desc="Intel OverDrive Processor" />
+						<value id="0x2" name="DUAL_PROCESSOR" desc="Dual Processor" />
+						<value id="0x3" name="INTEL_RESERVED" desc="Intel Reserved" />
+					</field>
+					<field name="EXT_MODEL" start="16" bits="4" desc="Extended CPU model ID">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="EXT_FAMILY" start="20" bits="8" desc="Extended CPU family ID">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+				</eax>
+				<ebx>
+					<field name="BRAND_ID" start="0" bits="8" desc="Brand index">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="CLFLUSH_SIZE" start="8" bits="8" desc="CLFLUSH instruction cache line size">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="N_LOGICAL_CPU" start="16" bits="8" desc="Logical CPU count">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="LOCAL_APIC_ID" start="24" bits="8" desc="Initial local APIC physical ID">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+				</ebx>
+				<ecx>
+					<field name="SSE3" start="0" bits="1" desc="Streaming SIMD Extensions 3 (SSE3)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="PCLMULQDQ" start="1" bits="1" desc="PCLMULQDQ instruction support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="DTES64" start="2" bits="1" desc="64-bit DS save area">
+						<vendor name="Intel" />
+					</field>
+					<field name="MONITOR" start="3" bits="1" desc="MONITOR/MWAIT support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="DSCPL" start="4" bits="1" desc="CPL Qualified Debug Store">
+						<vendor name="Intel" />
+					</field>
+					<field name="VMX" start="5" bits="1" desc="Virtual Machine Extensions">
+						<vendor name="Intel" />
+					</field>
+					<field name="SMX" start="6" bits="1" desc="Safer Mode Extensions">
+						<vendor name="Intel" />
+					</field>
+					<field name="EST" start="7" bits="1" desc="Enhanced Intel SpeedStep">
+						<vendor name="Intel" />
+					</field>
+					<field name="TM2" start="8" bits="1" desc="Thermal Monitor 2">
+						<vendor name="Intel" />
+					</field>
+					<field name="SSSE3" start="9" bits="1" desc="Supplemental SSE3">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="CNTXT_ID" start="10" bits="1" desc="L1 Context ID">
+						<vendor name="Intel" />
+					</field>
+					<field name="SDBG" start="11" bits="1" desc="Silicon Debug">
+						<vendor name="Intel" />
+					</field>
+					<field name="FMA" start="12" bits="1" desc="FMA extensions using YMM state">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="CX16" start="13" bits="1" desc="CMPXCHG16B instruction support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XTPR_UPDATE" start="14" bits="1" desc="xTPR Update Control">
+						<vendor name="Intel" />
+					</field>
+					<field name="PDCM" start="15" bits="1" desc="Perfmon and Debug Capability">
+						<vendor name="Intel" />
+					</field>
+					<field name="PCID" start="17" bits="1" desc="Process-context identifiers">
+						<vendor name="Intel" />
+					</field>
+					<field name="DCA" start="18" bits="1" desc="Direct Cache Access">
+						<vendor name="Intel" />
+					</field>
+					<field name="SSE4_1" start="19" bits="1" desc="SSE4.1">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="SSE4_2" start="20" bits="1" desc="SSE4.2">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="X2APIC" start="21" bits="1" desc="X2APIC support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="MOVBE" start="22" bits="1" desc="MOVBE instruction support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="POPCNT" start="23" bits="1" desc="POPCNT instruction support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="TSC_DEADLINE_TIMER" start="24" bits="1" desc="APIC timer one-shot operation">
+						<vendor name="Intel" />
+					</field>
+					<field name="AES" start="25" bits="1" desc="AES instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XSAVE" start="26" bits="1" desc="XSAVE (and related instructions) support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="OSXSAVE" start="27" bits="1" desc="XSAVE (and related instructions) are enabled by OS">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="AVX" start="28" bits="1" desc="AVX instructions support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="F16C" start="29" bits="1" desc="Half-precision floating-point conversion support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="RDRAND" start="30" bits="1" desc="RDRAND instruction support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="GUEST_STATUS" start="31" bits="1" desc="System is running as guest; (para-)virtualized system">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+				</ecx>
+				<edx>
+					<field name="FPU" start="0" bits="1" desc="Floating-Point Unit on-chip (x87)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="VME" start="1" bits="1" desc="Virtual-8086 Mode Extensions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="DE" start="2" bits="1" desc="Debugging Extensions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="PSE" start="3" bits="1" desc="Page Size Extension">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="TSC" start="4" bits="1" desc="Time Stamp Counter">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="MSR" start="5" bits="1" desc="Model-Specific Registers (RDMSR and WRMSR support)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="PAE" start="6" bits="1" desc="Physical Address Extensions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="MCE" start="7" bits="1" desc="Machine Check Exception">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="CX8" start="8" bits="1" desc="CMPXCHG8B instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="APIC" start="9" bits="1" desc="APIC on-chip">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="SEP" start="11" bits="1" desc="SYSENTER, SYSEXIT, and associated MSRs">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="MTRR" start="12" bits="1" desc="Memory Type Range Registers">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="PGE" start="13" bits="1" desc="Page Global Extensions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="MCA" start="14" bits="1" desc="Machine Check Architecture">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="CMOV" start="15" bits="1" desc="Conditional Move Instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="PAT" start="16" bits="1" desc="Page Attribute Table">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="PSE36" start="17" bits="1" desc="Page Size Extension (36-bit)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="PSN" start="18" bits="1" desc="Processor Serial Number">
+						<vendor name="Intel" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="CLFLUSH" start="19" bits="1" desc="CLFLUSH instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="DS" start="21" bits="1" desc="Debug Store">
+						<vendor name="Intel" />
+					</field>
+					<field name="ACPI" start="22" bits="1" desc="Thermal monitor and clock control">
+						<vendor name="Intel" />
+					</field>
+					<field name="MMX" start="23" bits="1" desc="MMX instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="FXSR" start="24" bits="1" desc="FXSAVE and FXRSTOR instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="SSE" start="25" bits="1" desc="SSE instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="SSE2" start="26" bits="1" desc="SSE2 instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="SELFSNOOP" start="27" bits="1" desc="Self Snoop">
+						<vendor name="Intel" />
+					</field>
+					<field name="HTT" start="28" bits="1" desc="Hyper-threading">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="TM" start="29" bits="1" desc="Thermal Monitor">
+						<vendor name="Intel" />
+					</field>
+					<field name="IA64" start="30" bits="1" desc="Legacy IA-64 (Itanium) support bit, now reserved">
+						<vendor name="Intel" />
+					</field>
+					<field name="PBE" start="31" bits="1" desc="Pending Break Enable">
+						<vendor name="Intel" />
+					</field>
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x2" name="Intel cache and TLB information one-byte descriptors">
+			<desc>
+				This CPUID leaf returns a stream of 1-byte descriptors describing CPU's internal
+				caches and TLB translation.
+
+				If one of the output descriptors is "0xff", then this CPUID leaf 2 does not report any
+				cache data and CPUID leaf 0x4 should be used for querying cache parameters.
+
+				If one of the output descriptors is "0xfe", then this CPUID leaf 2 does not report any
+				TLB data and CPUID leaf 0x18 should be used to enumerate the TLB and other address
+				translation parameters.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel cache and TLB information">
+				<desc>
+					Query subleaf 0 @iteration_count times to extract all the 1-byte descriptors.
+					On all standard Intel CPUs, @iteration_count is always set to 1.
+				</desc>
+				<eax>
+					<field name="ITERATION_COUNT" start="0" bits="8" desc="Number of times this leaf must be queried" />
+					<field name="DESC1" start="8" bits="8" desc="Descriptor #1" />
+					<field name="DESC2" start="16" bits="8" desc="Descriptor #2" />
+					<field name="DESC3" start="24" bits="7" desc="Descriptor #3" />
+					<field name="EAX_INVALID" start="31" bits="1" desc="Descriptors 1-3 are invalid if set" />
+				</eax>
+				<ebx>
+					<field name="DESC4" start="0" bits="8" desc="Descriptor #4" />
+					<field name="DESC5" start="8" bits="8" desc="Descriptor #5" />
+					<field name="DESC6" start="16" bits="8" desc="Descriptor #6" />
+					<field name="DESC7" start="24" bits="7" desc="Descriptor #7" />
+					<field name="EBX_INVALID" start="31" bits="1" desc="Descriptors 4-7 are invalid if set" />
+				</ebx>
+				<ecx>
+					<field name="DESC8" start="0" bits="8" desc="Descriptor #8" />
+					<field name="DESC9" start="8" bits="8" desc="Descriptor #9" />
+					<field name="DESC10" start="16" bits="8" desc="Descriptor #10" />
+					<field name="DESC11" start="24" bits="7" desc="Descriptor #11" />
+					<field name="ECX_INVALID" start="31" bits="1" desc="Descriptors 8-11 are invalid if set" />
+				</ecx>
+				<edx>
+					<field name="DESC12" start="0" bits="8" desc="Descriptor #12" />
+					<field name="DESC13" start="8" bits="8" desc="Descriptor #13" />
+					<field name="DESC14" start="16" bits="8" desc="Descriptor #14" />
+					<field name="DESC15" start="24" bits="7" desc="Descriptor #15" />
+					<field name="EDX_INVALID" start="31" bits="1" desc="Descriptors 12-15 are invalid if set" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x4" name="Intel deterministic cache parameters">
+			<desc>
+				If one of the leaf 2 output descriptors is "0xff", then leaf 2 does not report any
+				cache data and this leaf 0x4 should be used for querying cache parameters.
+
+				AMD CPUs support deterministic cache parameters enumeration through cpuid leaf
+				0x8000001d instead (if available.)
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" last="0x1F" name="Deterministic cache parameters for cache #N, N = subleaf index">
+				<desc>
+					Enumerate the subleaves, starting from subleaf 0, until @cache_type is Null.
+
+					Note that a subleaf index is only an ID for the cache object currently enumerated:
+					it is orthogonal to @cache_level. For example, due to the i/d cache split, L1 cache
+					is typically described by 2 subleaves.
+
+					Cache size = (@cache_nways + 1) * (@cache_npartitions + 1) * (@cache_linesize + 1) *
+					(@cache_nsets + 1)
+				</desc>
+				<eax>
+					<field name="CACHE_TYPE" start="0" bits="5" desc="Cache type field">
+						<value id="0x0" name="NULL_CACHE" desc="Null; no more caches" />
+						<value id="0x1" name="DATA_CACHE" desc="Data cache" />
+						<value id="0x2" name="INSTRUCTION_CACHE" desc="Instruction cache" />
+						<value id="0x3" name="UNIFIED_CACHE" desc="Unified cache" />
+					</field>
+					<field name="CACHE_LEVEL" start="5" bits="3" desc="Cache level (1-based)">
+						<value id="0x1" name="L1_CACHE" desc="L1 cache" />
+						<value id="0x2" name="L2_CACHE" desc="L2 cache" />
+						<value id="0x3" name="L3_CACHE" desc="L3 cache" />
+					</field>
+					<field name="CACHE_SELF_INIT" start="8" bits="1" desc="Self-initializing cache level" />
+					<field name="FULLY_ASSOCIATIVE" start="9" bits="1" desc="Fully-associative cache" />
+					<field name="NUM_THREADS_SHARING" start="14" bits="12" desc="Number logical CPUs sharing this cache" />
+					<field name="NUM_CORES_ON_DIE" start="26" bits="6" desc="Number of cores in the physical package" />
+				</eax>
+				<ebx>
+					<field name="CACHE_LINESIZE" start="0" bits="12" desc="System coherency line size (0-based)" />
+					<field name="CACHE_NPARTITIONS" start="12" bits="10" desc="Physical line partitions (0-based)" />
+					<field name="CACHE_NWAYS" start="22" bits="10" desc="Ways of associativity (0-based)" />
+				</ebx>
+				<ecx>
+					<field name="CACHE_NSETS" start="0" bits="31" desc="Cache number of sets (0-based)" />
+				</ecx>
+				<edx>
+					<field name="WBINVD_RLL_NO_GUARANTEE" start="0" bits="1" desc="WBINVD/INVD not guaranteed for Remote Lower-Level caches" />
+					<field name="LL_INCLUSIVE" start="1" bits="1" desc="Cache is inclusive of Lower-Level caches" />
+					<field name="COMPLEX_INDEXING" start="2" bits="1" desc="Not a direct-mapped cache (complex function)" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x5" name="MONITOR/MWAIT instructions">
+			<desc>Returns the MONITOR and MWAIT feature information.</desc>
+			<subleaf id="0x0" name="MONITOR/MWAIT instructions">
+				<desc>
+					Returns information about features available to MONITOR/MWAIT instructions.
+					The MONITOR instruction is used for address-range monitoring in conjunction with MWAIT instruction.
+					The MWAIT instruction optionally provides additional extensions for advanced power management.
+				</desc>
+				<eax>
+					<field name="MIN_MON_SIZE" start="0" bits="16" desc="Smallest monitor-line size, in bytes" />
+				</eax>
+				<ebx>
+					<field name="MAX_MON_SIZE" start="0" bits="16" desc="Largest monitor-line size, in bytes" />
+				</ebx>
+				<ecx desc="MONITOR/MWAIT feature flags">
+					<field name="MWAIT_EXT" start="0" bits="1" desc="MONITOR/MWAIT extensions" />
+					<field name="MWAIT_IRQ_BREAK" start="1" bits="1" desc="Interrupts as a break event for MWAIT" />
+				</ecx>
+				<edx desc="Processor-specific C-states (not ACPI C-states) for MWAIT extension">
+					<field name="N_C0_SUBSTATES" start="0" bits="4" desc="Number of C0 sub C-states" />
+					<field name="N_C1_SUBSTATES" start="4" bits="4" desc="Number of C1 sub C-states" />
+					<field name="N_C2_SUBSTATES" start="8" bits="4" desc="Number of C2 sub C-states" />
+					<field name="N_C3_SUBSTATES" start="12" bits="4" desc="Number of C3 sub C-states" />
+					<field name="N_C4_SUBSTATES" start="16" bits="4" desc="Number of C4 sub C-states" />
+					<field name="N_C5_SUBSTATES" start="20" bits="4" desc="Number of C5 sub C-states" />
+					<field name="N_C6_SUBSTATES" start="24" bits="4" desc="Number of C6 sub C-states" />
+					<field name="N_C7_SUBSTATES" start="28" bits="4" desc="Number of C7 sub C-states" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x6" name="Thermal and power management">
+			<desc>Returns information about thermal and power management features.</desc>
+			<subleaf id="0x0" name="Thermal and power management">
+				<desc>Returns information about thermal and power management features.</desc>
+				<eax desc="Thermal and Power Management feature flags">
+					<field name="DIGITAL_TEMP" start="0" bits="1" desc="Digital temperature sensor">
+						<vendor name="Intel" />
+					</field>
+					<field name="TURBO_BOOST" start="1" bits="1" desc="Intel Turbo Boost">
+						<vendor name="Intel" />
+					</field>
+					<field name="LAPIC_TIMER_ALWAYS_ON" start="2" bits="1" desc="Always-Running APIC Timer (not affected by p-state)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="POWER_LIMIT_EVENT" start="4" bits="1" desc="Power Limit Notification (PLN) event">
+						<vendor name="Intel" />
+					</field>
+					<field name="ECMD" start="5" bits="1" desc="Clock modulation duty cycle extension">
+						<vendor name="Intel" />
+					</field>
+					<field name="PACKAGE_THERMAL" start="6" bits="1" desc="Package thermal management">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_BASE_REGS" start="7" bits="1" desc="HWP (Hardware P-states) base registers">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_NOTIFY" start="8" bits="1" desc="HWP notification (IA32_HWP_INTERRUPT MSR)">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_ACTIVITY_WINDOW" start="9" bits="1" desc="HWP activity window (IA32_HWP_REQUEST[bits 41:32])">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_ENERGY_PERF_PR" start="10" bits="1" desc="HWP Energy Performance Preference">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_PACKAGE_REQ" start="11" bits="1" desc="HWP Package Level Request">
+						<vendor name="Intel" />
+					</field>
+					<field name="HDC_BASE_REGS" start="13" bits="1" desc="HDC base registers">
+						<vendor name="Intel" />
+					</field>
+					<field name="TURBO_BOOST_3_0" start="14" bits="1" desc="Intel Turbo Boost Max 3.0">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_CAPABILITIES" start="15" bits="1" desc="HWP Highest Performance change">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_PECI_OVERRIDE" start="16" bits="1" desc="HWP PECI override">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_FLEXIBLE" start="17" bits="1" desc="Flexible HWP">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_FAST" start="18" bits="1" desc="IA32_HWP_REQUEST MSR fast access mode">
+						<vendor name="Intel" />
+					</field>
+					<field name="HW_FEEDBACK" start="19" bits="1" desc="HW_FEEDBACK MSRs">
+						<vendor name="Intel" />
+					</field>
+					<field name="HWP_IGNORE_IDLE" start="20" bits="1" desc="Ignoring idle logical CPU HWP request is supported">
+						<vendor name="Intel" />
+					</field>
+					<field name="THREAD_DIRECTOR" start="23" bits="1" desc="Intel thread director">
+						<vendor name="Intel" />
+					</field>
+					<field name="THERM_INTERRUPT_BIT25" start="24" bits="1" desc="IA32_THERM_INTERRUPT MSR bit 25">
+						<vendor name="Intel" />
+					</field>
+				</eax>
+				<ebx desc="Intel-specific digital temperature sensor flags">
+					<field name="N_THERM_THRESHOLDS" start="0" bits="4" desc="Digital thermometer thresholds" />
+				</ebx>
+				<ecx>
+					<field name="APERF_MPERF" start="0" bits="1" desc="MPERF/APERF MSRs (effective frequency interface)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="ENERGY_PERF_BIAS" start="3" bits="1" desc="IA32_ENERGY_PERF_BIAS MSR">
+						<vendor name="Intel" />
+					</field>
+					<field name="THRD_DIRECTOR_NCLASSES" start="8" bits="8" desc="Number of classes, Intel thread director">
+						<vendor name="Intel" />
+					</field>
+				</ecx>
+				<edx desc="Intel hardware feedback interface capabilities enumeration">
+					<field name="PERFCAP_REPORTING" start="0" bits="1" desc="Performance capability reporting" />
+					<field name="ENCAP_REPORTING" start="1" bits="1" desc="Energy efficiency capability reporting" />
+					<field name="FEEDBACK_SZ" start="8" bits="4" desc="Feedback interface structure size, in 4K pages" />
+					<field name="THIS_LCPU_HWFDBK_IDX" start="16" bits="16" desc="This logical CPU hardware feedback interface index" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x7" name="Extended CPU features">
+			<desc>
+				Returns structured extended feature flags enumeration information.
+				The sub-sections of Section provide leaf 07H information.
+			</desc>
+			<subleaf id="0x0" name="Extended CPU features Main">
+				<desc>
+					Returns the maximum input value of the highest leaf 07H sub-leaf; and EBX, ECX, and EDX contain
+					information of extended feature flags.
+				</desc>
+				<eax>
+					<field name="LEAF7_N_SUBLEAVES" start="0" bits="32" desc="Number of leaf 0x7 subleaves">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+				</eax>
+				<ebx>
+					<field name="FSGSBASE" start="0" bits="1" desc="FSBASE/GSBASE read/write">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="TSC_ADJUST" start="1" bits="1" desc="IA32_TSC_ADJUST MSR">
+						<vendor name="Intel" />
+					</field>
+					<field name="SGX" start="2" bits="1" desc="Intel SGX (Software Guard Extensions)">
+						<vendor name="Intel" />
+					</field>
+					<field name="BMI1" start="3" bits="1" desc="Bit manipulation extensions group 1">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="HLE" start="4" bits="1" desc="Hardware Lock Elision">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX2" start="5" bits="1" desc="AVX2 instruction set">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="FDP_EXCPTN_ONLY" start="6" bits="1" desc="FPU Data Pointer updated only on x87 exceptions">
+						<vendor name="Intel" />
+					</field>
+					<field name="SMEP" start="7" bits="1" desc="Supervisor Mode Execution Protection">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="BMI2" start="8" bits="1" desc="Bit manipulation extensions group 2">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="ERMS" start="9" bits="1" desc="Enhanced REP MOVSB/STOSB">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="INVPCID" start="10" bits="1" desc="INVPCID instruction (Invalidate Processor Context ID)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="RTM" start="11" bits="1" desc="Intel restricted transactional memory">
+						<vendor name="Intel" />
+					</field>
+					<field name="PQM" start="12" bits="1" desc="Intel RDT-CMT / AMD Platform-QoS cache monitoring">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="ZERO_FCS_FDS" start="13" bits="1" desc="Deprecated FPU CS/DS (stored as zero)">
+						<vendor name="Intel" />
+					</field>
+					<field name="MPX" start="14" bits="1" desc="Intel memory protection extensions">
+						<vendor name="Intel" />
+					</field>
+					<field name="RDT_A" start="15" bits="1" desc="Intel RDT / AMD Platform-QoS Enforcement">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="AVX512F" start="16" bits="1" desc="AVX-512 foundation instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512DQ" start="17" bits="1" desc="AVX-512 double/quadword instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="RDSEED" start="18" bits="1" desc="RDSEED instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="ADX" start="19" bits="1" desc="ADCX/ADOX instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="SMAP" start="20" bits="1" desc="Supervisor mode access prevention">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="AVX512IFMA" start="21" bits="1" desc="AVX-512 integer fused multiply add">
+						<vendor name="Intel" />
+					</field>
+					<field name="CLFLUSHOPT" start="23" bits="1" desc="CLFLUSHOPT instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="CLWB" start="24" bits="1" desc="CLWB instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="INTEL_PT" start="25" bits="1" desc="Intel processor trace">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512PF" start="26" bits="1" desc="AVX-512 prefetch instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512ER" start="27" bits="1" desc="AVX-512 exponent/reciprocal instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512CD" start="28" bits="1" desc="AVX-512 conflict detection instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="SHA" start="29" bits="1" desc="SHA/SHA256 instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="AVX512BW" start="30" bits="1" desc="AVX-512 byte/word instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512VL" start="31" bits="1" desc="AVX-512 VL (128/256 vector length) extensions">
+						<vendor name="Intel" />
+					</field>
+				</ebx>
+				<ecx>
+					<field name="PREFETCHWT1" start="0" bits="1" desc="PREFETCHWT1 (Intel Xeon Phi only)">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512VBMI" start="1" bits="1" desc="AVX-512 Vector byte manipulation instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="UMIP" start="2" bits="1" desc="User mode instruction protection">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="PKU" start="3" bits="1" desc="Protection keys for user-space">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="OSPKE" start="4" bits="1" desc="OS protection keys enable">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="WAITPKG" start="5" bits="1" desc="WAITPKG instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512_VBMI2" start="6" bits="1" desc="AVX-512 vector byte manipulation instructions group 2">
+						<vendor name="Intel" />
+					</field>
+					<field name="CET_SS" start="7" bits="1" desc="CET shadow stack features">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="GFNI" start="8" bits="1" desc="Galois field new instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="VAES" start="9" bits="1" desc="Vector AES instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="VPCLMULQDQ" start="10" bits="1" desc="VPCLMULQDQ 256-bit instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="AVX512_VNNI" start="11" bits="1" desc="Vector neural network instructions">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512_BITALG" start="12" bits="1" desc="AVX-512 bitwise algorithms">
+						<vendor name="Intel" />
+					</field>
+					<field name="TME" start="13" bits="1" desc="Intel total memory encryption">
+						<vendor name="Intel" />
+					</field>
+					<field name="AVX512_VPOPCNTDQ" start="14" bits="1" desc="AVX-512: POPCNT for vectors of DWORD/QWORD">
+						<vendor name="Intel" />
+					</field>
+					<field name="LA57" start="16" bits="1" desc="57-bit linear addresses (five-level paging)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="MAWAU_VAL_LM" start="17" bits="5" desc="BNDLDX/BNDSTX MAWAU value in 64-bit mode">
+						<vendor name="Intel" />
+					</field>
+					<field name="RDPID" start="22" bits="1" desc="RDPID instruction">
+						<vendor name="Intel" />
+					</field>
+					<field name="KEY_LOCKER" start="23" bits="1" desc="Intel key locker">
+						<vendor name="Intel" />
+					</field>
+					<field name="BUS_LOCK_DETECT" start="24" bits="1" desc="OS bus-lock detection">
+						<vendor name="Intel" />
+					</field>
+					<field name="CLDEMOTE" start="25" bits="1" desc="CLDEMOTE instruction">
+						<vendor name="Intel" />
+					</field>
+					<field name="MOVDIRI" start="27" bits="1" desc="MOVDIRI instruction">
+						<vendor name="Intel" />
+					</field>
+					<field name="MOVDIR64B" start="28" bits="1" desc="MOVDIR64B instruction">
+						<vendor name="Intel" />
+					</field>
+					<field name="ENQCMD" start="29" bits="1" desc="Enqueue stores (ENQCMD{,S})">
+						<vendor name="Intel" />
+					</field>
+					<field name="SGX_LC" start="30" bits="1" desc="Intel SGX launch configuration">
+						<vendor name="Intel" />
+					</field>
+					<field name="PKS" start="31" bits="1" desc="Protection keys for supervisor-mode pages">
+						<vendor name="Intel" />
+					</field>
+				</ecx>
+				<edx desc="Intel-specific extended feature flags">
+					<field name="SGX_KEYS" start="1" bits="1" desc="Intel SGX attestation services" />
+					<field name="AVX512_4VNNIW" start="2" bits="1" desc="AVX-512 neural network instructions" />
+					<field name="AVX512_4FMAPS" start="3" bits="1" desc="AVX-512 multiply accumulation single precision" />
+					<field name="FSRM" start="4" bits="1" desc="Fast short REP MOV" />
+					<field name="UINTR" start="5" bits="1" desc="User interrupts" />
+					<field name="AVX512_VP2INTERSECT" start="8" bits="1" desc="VP2INTERSECT{D,Q} instructions" />
+					<field name="SRDBS_CTRL" start="9" bits="1" desc="SRBDS mitigation MSR" />
+					<field name="MD_CLEAR" start="10" bits="1" desc="VERW MD_CLEAR microcode" />
+					<field name="RTM_ALWAYS_ABORT" start="11" bits="1" desc="XBEGIN (RTM transaction) always aborts" />
+					<field name="TSX_FORCE_ABORT" start="13" bits="1" desc="MSR TSX_FORCE_ABORT, RTM_ABORT bit" />
+					<field name="SERIALIZE" start="14" bits="1" desc="SERIALIZE instruction" />
+					<field name="HYBRID_CPU" start="15" bits="1" desc="The CPU is identified as a 'hybrid part'" />
+					<field name="TSXLDTRK" start="16" bits="1" desc="TSX suspend/resume load address tracking" />
+					<field name="PCONFIG" start="18" bits="1" desc="PCONFIG instruction" />
+					<field name="ARCH_LBR" start="19" bits="1" desc="Intel architectural LBRs" />
+					<field name="CET_IBT" start="20" bits="1" desc="CET indirect branch tracking" />
+					<field name="AMX_BF16" start="22" bits="1" desc="AMX-BF16: tile bfloat16" />
+					<field name="AVX512_FP16" start="23" bits="1" desc="AVX-512 FP16 instructions" />
+					<field name="AMX_TILE" start="24" bits="1" desc="AMX-TILE: tile architecture" />
+					<field name="AMX_INT8" start="25" bits="1" desc="AMX-INT8: tile 8-bit integer" />
+					<field name="SPEC_CTRL" start="26" bits="1" desc="Speculation Control (IBRS/IBPB: indirect branch restrictions)" />
+					<field name="INTEL_STIBP" start="27" bits="1" desc="Single thread indirect branch predictors" />
+					<field name="FLUSH_L1D" start="28" bits="1" desc="FLUSH L1D cache: IA32_FLUSH_CMD MSR" />
+					<field name="ARCH_CAPABILITIES" start="29" bits="1" desc="Intel IA32_ARCH_CAPABILITIES MSR" />
+					<field name="CORE_CAPABILITIES" start="30" bits="1" desc="IA32_CORE_CAPABILITIES MSR" />
+					<field name="SPEC_CTRL_SSBD" start="31" bits="1" desc="Speculative store bypass disable" />
+				</edx>
+			</subleaf>
+			<subleaf id="0x1" name="Intel-specific extended feature flags">
+				<desc>Subleaf 1 is valid iff @leaf7_n_subleaves &gt;= 2</desc>
+				<vendor name="Intel" />
+				<eax>
+					<field name="AVX_VNNI" start="4" bits="1" desc="AVX-VNNI instructions" />
+					<field name="AVX512_BF16" start="5" bits="1" desc="AVX-512 bfloat16 instructions" />
+					<field name="LASS" start="6" bits="1" desc="Linear address space separation" />
+					<field name="CMPCCXADD" start="7" bits="1" desc="CMPccXADD instructions" />
+					<field name="ARCH_PERFMON_EXT" start="8" bits="1" desc="ArchPerfmonExt: leaf 0x23" />
+					<field name="FZRM" start="10" bits="1" desc="Fast zero-length REP MOVSB" />
+					<field name="FSRS" start="11" bits="1" desc="Fast short REP STOSB" />
+					<field name="FSRC" start="12" bits="1" desc="Fast Short REP CMPSB/SCASB" />
+					<field name="FRED" start="17" bits="1" desc="FRED: Flexible return and event delivery transitions" />
+					<field name="LKGS" start="18" bits="1" desc="LKGS: Load 'kernel' (userspace) GS" />
+					<field name="WRMSRNS" start="19" bits="1" desc="WRMSRNS instruction (WRMSR-non-serializing)" />
+					<field name="NMI_SRC" start="20" bits="1" desc="NMI-source reporting with FRED event data" />
+					<field name="AMX_FP16" start="21" bits="1" desc="AMX-FP16: FP16 tile operations" />
+					<field name="HRESET " start="22" bits="1" desc="HRESET (Thread director history reset)" />
+					<field name="AVX_IFMA" start="23" bits="1" desc="Integer fused multiply add" />
+					<field name="LAM" start="26" bits="1" desc="Linear address masking" />
+					<field name="RD_WR_MSRLIST" start="27" bits="1" desc="RDMSRLIST/WRMSRLIST instructions" />
+				</eax>
+				<ebx>
+					<field name="INTEL_PPIN" start="0" bits="1" desc="Protected processor inventory number (PPIN{,_CTL} MSRs)" />
+				</ebx>
+				<ecx />
+				<edx>
+					<field name="AVX_VNNI_INT8" start="4" bits="1" desc="AVX-VNNI-INT8 instructions" />
+					<field name="AVX_NE_CONVERT" start="5" bits="1" desc="AVX-NE-CONVERT instructions" />
+					<field name="AMX_COMPLEX" start="8" bits="1" desc="AMX-COMPLEX instructions (starting from Granite Rapids)" />
+					<field name="PREFETCHIT_0_1" start="14" bits="1" desc="PREFETCHIT0/1 instructions" />
+					<field name="CET_SSS" start="18" bits="1" desc="CET supervisor shadow stacks safe to use" />
+				</edx>
+			</subleaf>
+			<subleaf id="0x2" name="Intel speculation control flags">
+				<desc>Subleaf 2 is valid iff @leaf7_n_subleaves &gt;= 3</desc>
+				<vendor name="Intel" />
+				<eax />
+				<ebx />
+				<ecx />
+				<edx>
+					<field name="INTEL_PSFD" start="0" bits="1" desc="Intel predictive store forward disable" />
+					<field name="IPRED_CTRL" start="1" bits="1" desc="MSR bits IA32_SPEC_CTRL.IPRED_DIS_{U,S}" />
+					<field name="RRSBA_CTRL" start="2" bits="1" desc="MSR bits IA32_SPEC_CTRL.RRSBA_DIS_{U,S}" />
+					<field name="DDP_CTRL" start="3" bits="1" desc="MSR bit  IA32_SPEC_CTRL.DDPD_U" />
+					<field name="BHI_CTRL" start="4" bits="1" desc="MSR bit  IA32_SPEC_CTRL.BHI_DIS_S" />
+					<field name="MCDT_NO" start="5" bits="1" desc="MCDT mitigation not needed" />
+					<field name="UCLOCK_DISABLE" start="6" bits="1" desc="UC-lock disable" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x9" name="Intel DCA (Direct Cache Access)">
+			<desc>
+				This leaf is available iff cpuid leaf 0x1 ECX[18] @dca bit is set.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel DCA (Direct Cache Access)">
+				<desc>Returns information about Direct Cache Access capabilities.</desc>
+				<eax desc="IA32_PLATFORM_DCA_CAP MSR (0x1f8h), bits[0:31] values">
+					<field name="DCA_ENABLED_IN_BIOS" start="0" bits="1" desc="DCA is enabled in BIOS" />
+				</eax>
+				<ebx />
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0xA" name="Intel PMU (Performance Monitoring Unit)">
+			<desc>
+				This leaf is valid if @pmu_version &gt; 0. It only enumerates the PMU resources available
+				system-wide.
+
+				Modern Intel CPUs also provide leaf 0x23, which provides a "true-view" enumeration of
+				PMU resources per logical CPU, where such resources can thus differ.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel PMU (Performance Monitoring Unit)">
+				<desc>Returns information about support for architectural performance monitoring capabilities.</desc>
+				<eax>
+					<field name="PMU_VERSION" start="0" bits="8" desc="Performance monitoring unit version ID" />
+					<field name="PMU_N_GCOUNTERS" start="8" bits="8" desc="Number of general PMU counters per logical CPU" />
+					<field name="PMU_GCOUNTERS_NBITS" start="16" bits="8" desc="Bitwidth of PMU general counters" />
+					<field name="PMU_CPUID_EBX_BITS" start="24" bits="8" desc="Length of leaf 0xa EBX bit vector" />
+				</eax>
+				<ebx desc="Supported PMU events, negative bitmap">
+					<field name="NO_CORE_CYCLE_EVT" start="0" bits="1" desc="Core cycle event not available" />
+					<field name="NO_INSN_RETIRED_EVT" start="1" bits="1" desc="Instruction retired event not available" />
+					<field name="NO_REFCYCLE_EVT" start="2" bits="1" desc="Reference cycles event not available" />
+					<field name="NO_LLC_REF_EVT" start="3" bits="1" desc="LLC-reference event not available" />
+					<field name="NO_LLC_MISS_EVT" start="4" bits="1" desc="LLC-misses event not available" />
+					<field name="NO_BR_INSN_RET_EVT" start="5" bits="1" desc="Branch instruction retired event not available" />
+					<field name="NO_BR_MISPREDICT_EVT" start="6" bits="1" desc="Branch mispredict retired event not available" />
+					<field name="NO_TD_SLOTS_EVT" start="7" bits="1" desc="Topdown slots event not available" />
+				</ebx>
+				<ecx desc="Supported PMU fixed-function counters, bitmap">
+					<field name="PMU_FCOUNTERS_BITMAP" start="0" bits="32" desc="Fixed-function PMU counters support bitmap" />
+				</ecx>
+				<edx>
+					<field name="PMU_N_FCOUNTERS" start="0" bits="5" desc="Number of fixed PMU counters" />
+					<field name="PMU_FCOUNTERS_NBITS" start="5" bits="8" desc="Bitwidth of PMU fixed counters" />
+					<field name="ANYTHREAD_DEPR" start="15" bits="1" desc="AnyThread deprecation" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0xB" name="CPU extended topology v1">
+			<desc>
+				This leaf is valid iff subleaf 0's @domain_lcpus_count &gt; 0.
+
+				For Intel CPUs, if leaf 0's @max_std_leaf &gt;= 0x1f, then CPU topology should be
+				enumerated through leaf 0x1f instead, which is a superset of this leaf.
+
+				For AMD CPUs, if leaf 0x80000000's @max_std_leaf &gt;= 0x80000026, then CPU topology
+				should be enumerated through leaf 0x80000026 instead.
+
+				In both Intel and AMD CPUs, if this leaf is valid while the newer leaves are still
+				declared, this leaf's enumeration within topology level 1 and 2 is still correct.
+			</desc>
+			<vendor name="Intel" />
+			<vendor name="AMD" />
+			<subleaf id="0x0" last="0x1" name="CPU extended topology v1">
+				<desc>
+					Subleaf ID acts as the topology-level domain specifier.  Clients should iterate on
+					all available subleaves until hitting a @domain_type = 0 (invalid).
+				</desc>
+				<eax>
+					<field name="X2APIC_ID_SHIFT" start="0" bits="5" desc="Bit width of this level (previous levels inclusive)" />
+				</eax>
+				<ebx>
+					<field name="DOMAIN_LCPUS_COUNT" start="0" bits="16" desc="Logical CPUs count across all instances of this domain" />
+				</ebx>
+				<ecx>
+					<field name="DOMAIN_NR" start="0" bits="8" desc="This domain level (subleaf ID)" />
+					<field name="DOMAIN_TYPE" start="8" bits="8" desc="This domain type">
+						<value id="0x0" name="INVALID" desc="Invalid" />
+						<value id="0x1" name="LOGICAL_CPU" desc="Logical CPU; smallest-scoped domain" />
+						<value id="0x2" name="CORE" desc="Core" />
+					</field>
+				</ecx>
+				<edx>
+					<field name="X2APIC_ID" start="0" bits="32" desc="x2APIC ID of current logical CPU" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0xD" name="CPU extended state">
+			<desc>
+				Returns a bit-vector representation of all processor state extensions that are supported in the processor
+				and storage size requirements of the XSAVE/XRSTOR area.
+			</desc>
+			<subleaf id="0x0" name="CPU extended state Main">
+				<desc>Returns the processor extended state information.</desc>
+				<eax desc="XSAVE/XRSTOR XCR0 supported bits, lower dword (0:31)">
+					<field name="XCR0_X87" start="0" bits="1" desc="XCR0.X87">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XCR0_SSE" start="1" bits="1" desc="XCR0.SSE">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XCR0_AVX" start="2" bits="1" desc="XCR0.AVX">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XCR0_MPX_BNDREGS" start="3" bits="1" desc="XCR0.BNDREGS: MPX BND0-BND3 registers">
+						<vendor name="Intel" />
+					</field>
+					<field name="XCR0_MPX_BNDCSR" start="4" bits="1" desc="XCR0.BNDCSR: MPX BNDCFGU/BNDSTATUS registers">
+						<vendor name="Intel" />
+					</field>
+					<field name="XCR0_AVX512_OPMASK" start="5" bits="1" desc="XCR0.OPMASK: AVX-512 k0-k7 registers">
+						<vendor name="Intel" />
+					</field>
+					<field name="XCR0_AVX512_ZMM_HI256" start="6" bits="1" desc="XCR0.ZMM_Hi256: AVX-512 ZMM0-&gt;ZMM7/15 registers">
+						<vendor name="Intel" />
+					</field>
+					<field name="XCR0_AVX512_HI16_ZMM" start="7" bits="1" desc="XCR0.HI16_ZMM: AVX-512 ZMM16-&gt;ZMM31 registers">
+						<vendor name="Intel" />
+					</field>
+					<field name="XCR0_PKRU" start="9" bits="1" desc="XCR0.PKRU: XSAVE PKRU registers">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XCR0_CET_U" start="11" bits="1" desc="XCR0.CET_U: CET user state">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XCR0_CET_S" start="12" bits="1" desc="XCR0.CET_S: CET supervisor state">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XCR0_TILECONFIG" start="17" bits="1" desc="XCR0.TILECONFIG: AMX can manage TILECONFIG">
+						<vendor name="Intel" />
+					</field>
+					<field name="XCR0_TILEDATA" start="18" bits="1" desc="XCR0.TILEDATA: AMX can manage TILEDATA">
+						<vendor name="Intel" />
+					</field>
+				</eax>
+				<ebx desc="XSAVE area size calculations">
+					<field name="XSAVE_SZ_XCR0" start="0" bits="32" desc="XSAVE/XRSTOR area byte size, for XCR0 enabled features">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+				</ebx>
+				<ecx desc="XSAVE area size calculations">
+					<field name="XSAVE_SZ_MAX" start="0" bits="32" desc="XSAVE/XRSTOR area max byte size, all CPU features">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+				</ecx>
+				<edx desc="XSAVE/XRSTOR XCR0 supported bits, upper dword (32:63)">
+					<field name="XCR0_LWP" start="30" bits="1" desc="AMD XCR0.LWP: Light-weight Profiling">
+						<vendor name="AMD" />
+					</field>
+				</edx>
+			</subleaf>
+			<subleaf id="0x1" name="CPU Extended state Sub-Leaf">
+				<desc>Returns feature and supervisor state information.</desc>
+				<eax desc="XSAVE/XRSTOR feature flags">
+					<field name="XSAVEOPT" start="0" bits="1" desc="XSAVEOPT instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XSAVEC" start="1" bits="1" desc="XSAVEC instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XGETBV1" start="2" bits="1" desc="XGETBV instruction with ECX = 1">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XSAVES" start="3" bits="1" desc="XSAVES/XRSTORS instructions (and XSS MSR)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XFD" start="4" bits="1" desc="Extended feature disable">
+						<vendor name="Intel" />
+					</field>
+				</eax>
+				<ebx desc="XSAVE area size calculations">
+					<field name="XSAVE_SZ_XCR0_XSS" start="0" bits="32" desc="XSAVES/XSAVEC area byte size, for XCR0|XSS enabled features">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+				</ebx>
+				<ecx desc="XSS supported bits, lower dword (0:31)">
+					<field name="XSS_PT" start="8" bits="1" desc="PT state">
+						<vendor name="Intel" />
+					</field>
+					<field name="XSS_PASID" start="10" bits="1" desc="PASID state">
+						<vendor name="Intel" />
+					</field>
+					<field name="XSS_CET_U" start="11" bits="1" desc="CET user state">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XSS_CET_P" start="12" bits="1" desc="CET supervisor state">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="XSS_HDC" start="13" bits="1" desc="HDC state">
+						<vendor name="Intel" />
+					</field>
+					<field name="XSS_UINTR" start="14" bits="1" desc="UINTR state">
+						<vendor name="Intel" />
+					</field>
+					<field name="XSS_LBR" start="15" bits="1" desc="LBR state">
+						<vendor name="Intel" />
+					</field>
+					<field name="XSS_HWP" start="16" bits="1" desc="HWP state">
+						<vendor name="Intel" />
+					</field>
+				</ecx>
+				<edx desc="XSS supported bits, upper dword (32:63)" />
+			</subleaf>
+			<subleaf id="0x2" last="0x3F" name="CPU Extended state Sub-Leaf N">
+				<desc>
+					Iterate over the remaining subleaves with the following condition:
+
+					Subleaves n,  2 &lt;= n &lt;= 31: valid iff EAX.0[n] (XCR0 lower dword bits) or ECX.1[n] (XSS
+					lower dword bits) is set.
+
+					Subleaves n, 32 &lt;= n &lt;= 63: valid iff EDX.0[n-32] (XCR0 upper dword bits) or
+					EDX.1[n-32] (XSS upper dword bits) is set.
+				</desc>
+				<eax>
+					<field name="XSAVE_SZ" start="0" bits="32" desc="Subleaf-N feature save area size, in bytes" />
+				</eax>
+				<ebx>
+					<field name="XSAVE_OFFSET" start="0" bits="32" desc="Subleaf-N feature save area offset, in bytes" />
+				</ebx>
+				<ecx>
+					<field name="IS_XSS_BIT" start="0" bits="1" desc="Subleaf N describes an XSS bit (otherwise XCR0)" />
+					<field name="COMPACTED_XSAVE_64BYTE_ALIGNED" start="1" bits="1" desc="When compacted, subleaf-N XSAVE area is 64-byte aligned" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0xF" name="Intel RDT / AMD PQoS resource monitoring">
+			<desc>
+				AMD compatibility note: as of July 2023, latest version of the AMD64 Architecture
+				Programmer's Manual declare this leaf 0xf as reserved.  Nonetheless, AMD's Processor
+				Programming Reference for the relevant AMD CPU families detail all of this leaf's
+				fields in a fully bit-compatible way with Intel's RDT monitoring.
+			</desc>
+			<vendor name="Intel" />
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="Intel RDT / AMD PQoS resource monitoring Main">
+				<desc>Returns information about Intel RDT Monitoring or AMD PQoS resource monitoring.</desc>
+				<eax />
+				<ebx>
+					<field name="CORE_RMID_MAX" start="0" bits="32" desc="RMID max within this core (0-based)" />
+				</ebx>
+				<ecx />
+				<edx desc="ResIDs that can be monitored">
+					<field name="LLC_QOS_MON" start="1" bits="1" desc="LLC QoS-monitoring" />
+				</edx>
+			</subleaf>
+			<subleaf id="0x1" name="L3 cache resource, ResID = 1, monitoring">
+				<desc>Returns information about L3 Cache Intel RDT monitoring.</desc>
+				<eax>
+					<field name="L3C_QM_BITWIDTH" start="0" bits="8" desc="L3 QoS-monitoring counter bitwidth (24-based)" />
+					<field name="L3C_QM_OVERFLOW_BIT" start="8" bits="1" desc="QM_CTR MSR bit 61 is an overflow bit" />
+				</eax>
+				<ebx>
+					<field name="L3C_QM_CONVER_FACTOR" start="0" bits="32" desc="QM_CTR MSR conversion factor to bytes" />
+				</ebx>
+				<ecx>
+					<field name="L3C_QM_RMID_MAX" start="0" bits="32" desc="L3 QoS-monitoring max RMID" />
+				</ecx>
+				<edx>
+					<field name="L3C_QM_OCCUPANCY" start="0" bits="1" desc="L3 QoS occupancy monitoring" />
+					<field name="L3C_QM_MBM_TOTAL" start="1" bits="1" desc="L3 QoS total bandwidth monitoring" />
+					<field name="L3C_QM_MBM_LOCAL" start="2" bits="1" desc="L3 QoS local bandwidth monitoring" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x10" name="Intel RDT / AMD PQoS allocation">
+			<desc>
+				AMD compatibility: as of July 2023, latest version of the AMD64 Architecture
+				Programmer's Manual declare this leaf 0x10 as reserved.  Nonetheless, AMD's Processor
+				Programming Reference for the relevant AMD CPU families detail this leaf's fields in a
+				compatible way with Intel RDT, but only for CAT L2/L3; i.e. no MBA.  MBA enumeration
+				is done through extended leaf 0x80000020 instead.
+			</desc>
+			<subleaf id="0x0" name="Intel RDT / AMD PQoS allocation Main">
+				<desc>Returns information about Intel RDT or AMD PQoS Allocation.</desc>
+				<eax />
+				<ebx desc="Intel RDT / AMD PQoS feature flags">
+					<field name="CAT_L3" start="1" bits="1" desc="L3 Cache Allocation Technology">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="CAT_L2" start="2" bits="1" desc="L2 Cache Allocation Technology">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="MBA" start="3" bits="1" desc="Memory Bandwidth Allocation">
+						<vendor name="Intel" />
+					</field>
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+			<subleaf id="0x1" last="0x2" name="RDT enumeration for ResID 1 and 2 (L3 and L2 CAT)">
+				<desc>
+					Subleaf n is valid iff EBX bit n is set.
+					Exclusive L3 or L2 bitfields are prefixed with l3_cat or l2_cat accordingly.
+				</desc>
+				<eax>
+					<field name="CAT_CBM_LEN" start="0" bits="5" desc="L3/L2_CAT capacity bitmask length, minus-one notation">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+				</eax>
+				<ebx>
+					<field name="CAT_UNITS_BITMAP" start="0" bits="32" desc="L3/L2_CAT allocation units bitmap">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+				</ebx>
+				<ecx>
+					<field name="L3_CAT_COS_INFREQ_UPDATES" start="1" bits="1" desc="L3_CAT COS updates should be infrequent">
+						<vendor name="Intel" />
+					</field>
+					<field name="CAT_CDP_SUPPORTED" start="2" bits="1" desc="L3/L2_CAT Code and Data Prioritization">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="CAT_SPARSE_1S" start="3" bits="1" desc="L3/L2_CAT non-contiguous 1s value">
+						<vendor name="Intel" />
+					</field>
+				</ecx>
+				<edx>
+					<field name="CAT_COS_MAX" start="0" bits="16" desc="L3/L2_CAT max Class of Service">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+				</edx>
+			</subleaf>
+			<subleaf id="0x3" name="Intel RDT enumeration for ResID 3 (MBA)">
+				<desc>Returns information about Memory Bandwidth Allocation.</desc>
+				<vendor name="Intel" />
+				<eax>
+					<field name="MBA_MAX_DELAY" start="0" bits="12" desc="Max MBA throttling value; minus-one notation" />
+				</eax>
+				<ebx />
+				<ecx>
+					<field name="MBA_PER_THREAD" start="0" bits="1" desc="Per-thread MBA controls" />
+					<field name="MBA_DELAY_LINEAR" start="2" bits="1" desc="Delay values are linear" />
+				</ecx>
+				<edx>
+					<field name="MBA_COS_MAX" start="0" bits="16" desc="MBA max Class of Service" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x12" name="Intel SGX (Software Guard Extensions)">
+			<desc>Returns information about Intel SGX capabilities.</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="SGX capability enumeration">
+				<desc>
+					Returns information about Intel SGX capabilities.
+					It is only valid when CPUID 07H.00H:SGX = 1.
+				</desc>
+				<eax desc="SGX enclaves instruction opcode support">
+					<field name="SGX1" start="0" bits="1" desc="SGX1 leaf functions" />
+					<field name="SGX2" start="1" bits="1" desc="SGX2 leaf functions" />
+					<field name="ENCLV_LEAVES" start="5" bits="1" desc="ENCLV leaves" />
+					<field name="ENCLS_LEAVES" start="6" bits="1" desc="ENCLS leaves" />
+					<field name="ENCLU_EVERIFYREPORT2" start="7" bits="1" desc="ENCLU leaf EVERIFYREPORT2" />
+					<field name="ENCLS_EUPDATESVN" start="10" bits="1" desc="ENCLS leaf EUPDATESVN" />
+					<field name="ENCLU_EDECCSSA" start="11" bits="1" desc="ENCLU leaf EDECCSSA" />
+				</eax>
+				<ebx>
+					<field name="MISCSELECT_EXINFO" start="0" bits="1" desc="SSA.MISC frame: Enclave #PF and #GP reporting" />
+					<field name="MISCSELECT_CPINFO" start="1" bits="1" desc="SSA.MISC frame: Enclave #CP reporting" />
+				</ebx>
+				<ecx />
+				<edx>
+					<field name="MAX_ENCLAVE_SZ_NOT64" start="0" bits="8" desc="Maximum enclave size in non-64-bit mode (log2)" />
+					<field name="MAX_ENCLAVE_SZ_64" start="8" bits="8" desc="Maximum enclave size in 64-bit mode (log2)" />
+				</edx>
+			</subleaf>
+			<subleaf id="0x1" name="SGX Enclave Control Structure (SECS) attributes">
+				<desc>Processor state configuration and secure enclave configuration</desc>
+				<eax desc="Valid SECS.ATTRIBUTES[31:0] bits which can be set with ECREATE">
+					<field name="SECS_ATTR_INIT" start="0" bits="1" desc="Enclave initialized by EINIT" />
+					<field name="SECS_ATTR_DEBUG" start="1" bits="1" desc="Enclave permits debugger read/write" />
+					<field name="SECS_ATTR_MODE64BIT" start="2" bits="1" desc="Enclave runs in 64-bit mode" />
+					<field name="SECS_ATTR_PROVISIONKEY" start="4" bits="1" desc="Provisioning key" />
+					<field name="SECS_ATTR_EINITTOKEN_KEY" start="5" bits="1" desc="EINIT token key" />
+					<field name="SECS_ATTR_CET" start="6" bits="1" desc="CET attributes" />
+					<field name="SECS_ATTR_KSS" start="7" bits="1" desc="Key Separation and Sharing" />
+					<field name="SECS_ATTR_AEXNOTIFY" start="10" bits="1" desc="Enclave threads: AEX notifications" />
+				</eax>
+				<ebx desc="Valid SECS.ATTRIBUTES[63:32] bits which can be set with ECREATE" />
+				<ecx desc="Valid SECS.ATTRIBUTES[95:64] bits which can be set with ECREATE">
+					<field name="XFRM_X87" start="0" bits="1" desc="Enclave XFRM.X87" />
+					<field name="XFRM_SSE" start="1" bits="1" desc="Enclave XFRM.SEE" />
+					<field name="XFRM_AVX" start="2" bits="1" desc="Enclave XFRM.AVX" />
+					<field name="XFRM_MPX_BNDREGS" start="3" bits="1" desc="Enclave XFRM.BNDREGS (MPX BND0-BND3 registers)" />
+					<field name="XFRM_MPX_BNDCSR" start="4" bits="1" desc="Enclave XFRM.BNDCSR (MPX BNDCFGU/BNDSTATUS registers)" />
+					<field name="XFRM_AVX512_OPMASK" start="5" bits="1" desc="Enclave XFRM.OPMASK (AVX-512 k0-k7 registers)" />
+					<field name="XFRM_AVX512_ZMM_HI256" start="6" bits="1" desc="Enclave XFRM.ZMM_Hi256 (AVX-512 ZMM0-&gt;ZMM7/15 registers)" />
+					<field name="XFRM_AVX512_HI16_ZMM" start="7" bits="1" desc="Enclave XFRM.HI16_ZMM (AVX-512 ZMM16-&gt;ZMM31 registers)" />
+					<field name="XFRM_PKRU" start="9" bits="1" desc="Enclave XFRM.PKRU (XSAVE PKRU registers)" />
+					<field name="XFRM_TILECONFIG" start="17" bits="1" desc="Enclave XFRM.TILECONFIG (AMX can manage TILECONFIG)" />
+					<field name="XFRM_TILEDATA" start="18" bits="1" desc="Enclave XFRM.TILEDATA (AMX can manage TILEDATA)" />
+				</ecx>
+				<edx desc="Valid SECS.ATTRIBUTES[127:96] bits which can be set with ECREATE (XFRM[32:61])" />
+			</subleaf>
+			<subleaf id="0x2" last="0x1F" name="Subleaf n, n &gt;= 2, EPC (Enclave Page Cache) sections enumeration">
+				<desc>
+					Intel SDM does not describe the number of subleaf indices &gt;=2 rigorously. It just
+					says that "ECX = 2 or higher", and for such subleaves if EAX.n[0:3] type field is 0,
+					the subleaf is invalid.  Implicitly, this means clients should just loop until
+					finding the first invalid subleaf. Todd Allen's CPUID tool states a similar concern
+					and does something similar.
+
+					Note: The subleaves' register bitfields layout depends on @subleaf_type. Since type
+					1 is the only valid type so far, just assume that all subleaves &gt;= 2 enumerate EPC
+					sections.
+				</desc>
+				<eax>
+					<field name="SUBLEAF_TYPE" start="0" bits="4" desc="Subleaf type">
+						<value id="0x0" name="INVALID" desc="Invalid" />
+						<value id="0x1" name="EPC" desc="EPC (Enclave Page Cache) section" />
+					</field>
+					<field name="EPC_SEC_BASE_ADDR_0" start="12" bits="20" desc="EPC section base address, bits[12:31]" />
+				</eax>
+				<ebx>
+					<field name="EPC_SEC_BASE_ADDR_1" start="0" bits="20" desc="EPC section base address, bits[32:51]" />
+				</ebx>
+				<ecx>
+					<field name="EPC_SEC_TYPE" start="0" bits="4" desc="EPC section type / property encoding">
+						<value id="0x0" name="RESERVED" desc="Reserved (ECX:EDX pair = 0)" />
+						<value id="0x1" name="CONF_AND_INT" desc="Confidentiality and integrity protection" />
+						<value id="0x2" name="CONF_ONLY" desc="Confidentiality protection only" />
+					</field>
+					<field name="EPC_SEC_SIZE_0" start="12" bits="20" desc="EPC section size, bits[12:31]" />
+				</ecx>
+				<edx>
+					<field name="EPC_SEC_SIZE_1" start="0" bits="20" desc="EPC section size, bits[32:51]" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x14" name="Intel Processor Trace">
+			<desc>Returns information about Intel Processor Trace (PT).</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel Processor Trace Main">
+				<desc>Returns information about Intel Processor Trace extensions.</desc>
+				<eax>
+					<field name="PT_MAX_SUBLEAF" start="0" bits="32" desc="Maximum leaf 0x14 subleaf" />
+				</eax>
+				<ebx>
+					<field name="CR3_FILTERING" start="0" bits="1" desc="IA32_RTIT_CR3_MATCH is accessible" />
+					<field name="PSB_CYC" start="1" bits="1" desc="Configurable PSB and cycle-accurate mode" />
+					<field name="IP_FILTERING" start="2" bits="1" desc="IP/TraceStop filtering; Warm-reset PT MSRs preservation" />
+					<field name="MTC_TIMING" start="3" bits="1" desc="MTC timing packet; COFI-based packets suppression" />
+					<field name="PTWRITE" start="4" bits="1" desc="PTWRITE instruction" />
+					<field name="POWER_EVENT_TRACE" start="5" bits="1" desc="Power Event Trace" />
+					<field name="PSB_PMI_PRESERVE" start="6" bits="1" desc="PSB and PMI preservation" />
+					<field name="EVENT_TRACE" start="7" bits="1" desc="Event Trace packet generation" />
+					<field name="TNT_DISABLE" start="8" bits="1" desc="TNT packet generation disable" />
+				</ebx>
+				<ecx>
+					<field name="TOPA_OUTPUT" start="0" bits="1" desc="ToPA output scheme" />
+					<field name="TOPA_MULTIPLE_ENTRIES" start="1" bits="1" desc="ToPA tables can hold multiple entries" />
+					<field name="SINGLE_RANGE_OUTPUT" start="2" bits="1" desc="Single-range output" />
+					<field name="TRANCE_TRANSPORT_OUTPUT" start="3" bits="1" desc="Trace Transport subsystem output" />
+					<field name="IP_PAYLOADS_LIP" start="31" bits="1" desc="IP payloads have LIP values (CS base included)" />
+				</ecx>
+				<edx />
+			</subleaf>
+			<subleaf id="0x1" name="Intel Processor Trace Feature Information">
+				<desc>Returns information about packet generation in Intel Processor Trace.</desc>
+				<eax>
+					<field name="NUM_ADDRESS_RANGES" start="0" bits="3" desc="Number of configurable Address Ranges" />
+					<field name="MTC_PERIODS_BMP" start="16" bits="16" desc="MTC period encodings bitmap" />
+				</eax>
+				<ebx>
+					<field name="CYCLE_THRESHOLDS_BMP" start="0" bits="16" desc="Cycle Threshold encodings bitmap" />
+					<field name="PSB_PERIODS_BMP" start="16" bits="16" desc="Configurable PSB frequency encodings bitmap" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x15" name="Intel TSC (Time Stamp Counter)">
+			<desc>Returns information about the Time Stamp Counter and the Nominal Core Crystal Clock.</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel TSC (Time Stamp Counter)">
+				<desc>
+					TSC kHZ frequency = (@cpu_crystal_hz / 1000) * (@tsc_numerator / @tsc_denominator).
+				</desc>
+				<eax>
+					<field name="TSC_DENOMINATOR" start="0" bits="32" desc="Denominator of the TSC/'core crystal clock' ratio" />
+				</eax>
+				<ebx>
+					<field name="TSC_NUMERATOR" start="0" bits="32" desc="Numerator of the TSC/'core crystal clock' ratio" />
+				</ebx>
+				<ecx>
+					<field name="CPU_CRYSTAL_HZ" start="0" bits="32" desc="Core crystal clock nominal frequency, in Hz" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x16" name="Intel processor frequency">
+			<desc>
+				The frequency data obtained from this leaf is merely in accordance with the
+				processor's official specification and does not reflect actual values.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel processor frequency">
+				<desc>
+					Even if this leaf is marked as supported (leaf 0 EAX[@max_level] &gt;= 0x16), some or
+					all of the fields below can return 0.  Clients code should guard against that.
+				</desc>
+				<eax>
+					<field name="CPU_BASE_MHZ" start="0" bits="16" desc="Processor base frequency, in MHz" />
+				</eax>
+				<ebx>
+					<field name="CPU_MAX_MHZ" start="0" bits="16" desc="Processor max frequency, in MHz" />
+				</ebx>
+				<ecx>
+					<field name="BUS_MHZ" start="0" bits="16" desc="Bus reference frequency, in MHz" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x17" name="Intel SoC vendor attributes">
+			<desc>Returns System-on-Chip vendor attribute information.</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel SoC vendor attributes Main">
+				<desc>Returns System-on-Chip vendor attribute information.</desc>
+				<eax>
+					<field name="SOC_MAX_SUBLEAF" start="0" bits="32" desc="Maximum leaf 0x17 subleaf" />
+				</eax>
+				<ebx>
+					<field name="SOC_VENDOR_ID" start="0" bits="16" desc="SoC vendor ID" />
+					<field name="IS_VENDOR_SCHEME" start="16" bits="1" desc="Assigned by industry enumeration scheme (not Intel)" />
+				</ebx>
+				<ecx>
+					<field name="SOC_PROJ_ID" start="0" bits="32" desc="SoC project ID, assigned by vendor" />
+				</ecx>
+				<edx>
+					<field name="SOC_STEPPING_ID" start="0" bits="32" desc="Soc project stepping ID, assigned by vendor" />
+				</edx>
+			</subleaf>
+			<subleaf id="0x1" last="0x3" name="Intel SoC vendor brand string">
+				<desc>Vendor Brand String = EAX.n:EBX.n:ECX.n:EDX.n, subleaves n, 1 &lt;= n &lt;= 3</desc>
+				<eax>
+					<field name="VENDOR_BRAND_A" start="0" bits="32" type="string" desc="Vendor Brand ID string, bytes subleaf_nr * (0 -&gt; 3)" />
+				</eax>
+				<ebx>
+					<field name="VENDOR_BRAND_B" start="0" bits="32" type="string" desc="Vendor Brand ID string, bytes subleaf_nr * (4 -&gt; 7)" />
+				</ebx>
+				<ecx>
+					<field name="VENDOR_BRAND_C" start="0" bits="32" type="string" desc="Vendor Brand ID string, bytes subleaf_nr * (8 -&gt; 11)" />
+				</ecx>
+				<edx>
+					<field name="VENDOR_BRAND_D" start="0" bits="32" type="string" desc="Vendor Brand ID string, bytes subleaf_nr * (12 -&gt; 15)" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x18" name="Intel deterministic address translation (TLB) parameters">
+			<desc>
+				If one of the leaf 2 output descriptors is "0xfe", then leaf 2 does not report any TLB
+				data and this leaf should be used for enumerating TLB and other address translation
+				parameters.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" last="0x1F" name="Deterministic address translation parameters info structure #n, n = subleaf index">
+				<desc>
+					Client code should iterate from subleaf 0 until @tlb_max_subleaf is reached. One or
+					more of the subleaves m, m &lt;= @tlb_max_subleaf, can still be invalid (@tlb_type = 0).
+					For subleaves n, n &gt; 0, @tlb_max_subleaf field is reserved.
+				</desc>
+				<eax>
+					<field name="TLB_MAX_SUBLEAF" start="0" bits="32" desc="Maximum leaf 0x18 subleaf" />
+				</eax>
+				<ebx>
+					<field name="TLB_4K_PAGE" start="0" bits="1" desc="TLB supports 4KB-page entries" />
+					<field name="TLB_2M_PAGE" start="1" bits="1" desc="TLB supports 2MB-page entries" />
+					<field name="TLB_4M_PAGE" start="2" bits="1" desc="TLB supports 4MB-page entries" />
+					<field name="TLB_1G_PAGE" start="3" bits="1" desc="TLB supports 1GB-page entries" />
+					<field name="HARD_PARTITIONING" start="8" bits="3" desc="Partitioning between logical CPUs" />
+					<field name="N_WAY_ASSOCIATIVE" start="16" bits="16" desc="Ways of associativity" />
+				</ebx>
+				<ecx>
+					<field name="N_SETS" start="0" bits="32" desc="Number of sets" />
+				</ecx>
+				<edx>
+					<field name="TLB_TYPE" start="0" bits="5" desc="Translation cache type (TLB type)">
+						<value id="0x0" name="INVALID" desc="Invalid" />
+						<value id="0x1" name="DATA_TLB" desc="Data TLB" />
+						<value id="0x2" name="INSTRUCTION_TLB" desc="Instruction TLB" />
+						<value id="0x3" name="UNIFIED_TLB" desc="Unified TLB" />
+						<value id="0x4" name="LOAD_ONLY_TLB" desc="Load-only TLB (hit on loads; fill on loads/stores)" />
+						<value id="0x5" name="STORE_ONLY_TLB" desc="Store-only TLB (hit on stores; fill on stores)" />
+					</field>
+					<field name="TLB_CACHE_LEVEL" start="5" bits="3" desc="Translation cache level (1-based)" />
+					<field name="IS_FULLY_ASSOCIATIVE" start="8" bits="1" desc="Fully-associative" />
+					<field name="TLB_MAX_ADDRESSIBLE_IDS" start="14" bits="12" desc="Max number of addressable IDs - 1" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x19" name="Intel key locker">
+			<desc>Returns Key Locker information.</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel key locker">
+				<desc>Returns Key Locker information.</desc>
+				<eax desc="Key Locker restrictions">
+					<field name="KL_CPL0_ONLY" start="0" bits="1" desc="CPL0-only key Locker restriction" />
+					<field name="KL_NO_ENCRYPT" start="1" bits="1" desc="No-encrypt key locker restriction" />
+					<field name="KL_NO_DECRYPT" start="2" bits="1" desc="No-decrypt key locker restriction" />
+				</eax>
+				<ebx desc="Key Locker instructions/MSRs">
+					<field name="AES_KEYLOCKER" start="0" bits="1" desc="AES key locker instructions" />
+					<field name="AES_KEYLOCKER_WIDE" start="2" bits="1" desc="AES wide key locker instructions" />
+					<field name="KL_MSR_IWKEY" start="4" bits="1" desc="Key locker MSRs and IWKEY backups" />
+				</ebx>
+				<ecx desc="Key Locker feature flags">
+					<field name="LOADIWKEY_NO_BACKUP" start="0" bits="1" desc="LOADIWKEY NoBackup parameter" />
+					<field name="IWKEY_RAND" start="1" bits="1" desc="IWKEY randomization" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x1A" name="Intel hybrid CPUs identification (e.g. Atom, Core)">
+			<desc>
+				This leaf is valid iff leaf 0's EAX[@max_std_leaf] &gt;= 0x1a and subleaf-0's EAX != 0.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel hybrid CPUs identification (e.g. Atom, Core)">
+				<desc>Returns Native Model ID information.</desc>
+				<eax>
+					<field name="CORE_NATIVE_MODEL" start="0" bits="24" desc="This core's native model ID" />
+					<field name="CORE_TYPE" start="24" bits="8" desc="This core's type">
+						<value id="0x20" name="INTEL_ATOM" desc="Intel Atom" />
+						<value id="0x40" name="INTEL_CORE" desc="Intel Core" />
+					</field>
+				</eax>
+				<ebx />
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x1B" name="Intel PCONFIG (Platform configuration)">
+			<desc>
+				Returns information for PCONFIG capabilities. This information is enumerated in sub-leaves selected by
+				the value of ECX (starting with 0).
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" last="0x1F" name="Intel PCONFIG">
+				<desc>
+					Client code should query subleaf IDs until reaching the first invalid subleaf,
+					@pconfig_subleaf_type = 0. A specific subleaf type can appear multiple times and
+					need not to be consecutive.
+
+					Subleaves' EBX, ECX, and EDX bitfield layout depends on the subleaf type. Since only
+					one subleaf type is supported so far, the E[BCD]X bitfields layout below assumes a
+					@pconfig_subleaf_type = 1 (PCONFIG Target Identifier).
+				</desc>
+				<eax>
+					<field name="PCONFIG_SUBLEAF_TYPE" start="0" bits="12" desc="CPUID 0x1b subleaf type">
+						<value id="0x0" name="INVALID" desc="Invalid" />
+						<value id="0x1" name="TARGET_IDENTIFIER" desc="Target Identifier subleaf" />
+					</field>
+				</eax>
+				<ebx>
+					<field name="PCONFIG_TARGET_ID_X" start="0" bits="32" desc="A supported PCONFIG target ID" />
+				</ebx>
+				<ecx>
+					<field name="PCONFIG_TARGET_ID_Y" start="0" bits="32" desc="A supported PCONFIG target ID" />
+				</ecx>
+				<edx>
+					<field name="PCONFIG_TARGET_ID_Z" start="0" bits="32" desc="A supported PCONFIG target ID" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x1C" name="Intel LBR (Last Branch Record)">
+			<desc>Returns information about architectural Last Branch Records (LBR).</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel LBR (Last Branch Record)">
+				<desc>Returns information about architectural Last Branch Records (LBR).</desc>
+				<eax desc="Supported LBR stack depth values">
+					<field name="LBR_DEPTH_8" start="0" bits="1" desc="Max stack depth = 8" />
+					<field name="LBR_DEPTH_16" start="1" bits="1" desc="Max stack depth = 16" />
+					<field name="LBR_DEPTH_24" start="2" bits="1" desc="Max stack depth = 24" />
+					<field name="LBR_DEPTH_32" start="3" bits="1" desc="Max stack depth = 32" />
+					<field name="LBR_DEPTH_40" start="4" bits="1" desc="Max stack depth = 40" />
+					<field name="LBR_DEPTH_48" start="5" bits="1" desc="Max stack depth = 48" />
+					<field name="LBR_DEPTH_56" start="6" bits="1" desc="Max stack depth = 56" />
+					<field name="LBR_DEPTH_64" start="7" bits="1" desc="Max stack depth = 64" />
+					<field name="LBR_DEEP_C_RESET" start="30" bits="1" desc="LBRs maybe cleared on MWAIT C-state &gt; C1" />
+					<field name="LBR_IP_IS_LIP" start="31" bits="1" desc="LBR IP contain Last IP (otherwise effective IP)" />
+				</eax>
+				<ebx desc="LBR feature flags">
+					<field name="LBR_CPL" start="0" bits="1" desc="CPL filtering" />
+					<field name="LBR_BRANCH_FILTER" start="1" bits="1" desc="Branch filtering" />
+					<field name="LBR_CALL_STACK" start="2" bits="1" desc="Call-stack mode" />
+				</ebx>
+				<ecx desc="LBR feature flags (cont.)">
+					<field name="LBR_MISPREDICT" start="0" bits="1" desc="Branch misprediction bit" />
+					<field name="LBR_TIMED_LBR" start="1" bits="1" desc="Timed LBRs (CPU cycles since last LBR entry)" />
+					<field name="LBR_BRANCH_TYPE" start="2" bits="1" desc="Branch type field" />
+					<field name="LBR_EVENTS_GPC_BMP" start="16" bits="4" desc="PMU-events logging support" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x1D" name="Intel AMX (Advanced Matrix Extensions) tile information">
+			<desc>Returns information about tile architecture and tile palette 1</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Tile information main leaf">
+				<desc>Returns the tile architecture information.</desc>
+				<eax>
+					<field name="AMX_MAX_PALETTE" start="0" bits="32" desc="Highest palette ID / subleaf ID" />
+				</eax>
+				<ebx />
+				<ecx />
+				<edx />
+			</subleaf>
+			<subleaf id="0x1" name="Tile Palette 1 enumeration">
+				<desc>
+					* Palette 1 register file:
+					- amx_palette_nr_tiles   = 8 tiles
+					- amx_tile_nr_rows       = 16 rows
+					- amx_tile_row_size      = 64 bytes
+					- amx_tile_size          = amx_tile_nr_rows * amx_tile_row_size = 16 * 64  = 1KiB
+					- amx_palette_size       = amx_palette_nr_tiles * amx_tile_size = 8 * 1024 = 8KiB
+				</desc>
+				<eax>
+					<field name="AMX_PALETTE_SIZE" start="0" bits="16" desc="AMX palette total tiles size, in bytes" />
+					<field name="AMX_TILE_SIZE" start="16" bits="16" desc="AMX single tile's size, in bytes" />
+				</eax>
+				<ebx>
+					<field name="AMX_TILE_ROW_SIZE" start="0" bits="16" desc="AMX tile single row's size, in bytes" />
+					<field name="AMX_PALETTE_NR_TILES" start="16" bits="16" desc="AMX palette number of tiles" />
+				</ebx>
+				<ecx>
+					<field name="AMX_TILE_NR_ROWS" start="0" bits="16" desc="AMX tile max number of rows" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x1E" name="Intel TMUL (Tile-matrix Multiply)">
+			<desc>Returns information about TMUL capabilities</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel TMUL (Tile-matrix Multiply)">
+				<desc>Returns information about TMUL capabilities</desc>
+				<eax />
+				<ebx desc="TMUL accelerator unit grid dimensions (K, N)">
+					<field name="TMUL_MAXK" start="0" bits="8" desc="TMUL unit maximum height, K (rows or columns)" />
+					<field name="TMUL_MAXN" start="8" bits="16" desc="TMUL unit maximum SIMD dimension, N (column bytes)" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x1F" name="Intel extended topology v2">
+			<desc>
+				This is a superset of leaf 0xb, with more topology levels and domain types.  For Intel
+				CPUs, always use this leaf if available.  That is, if leaf 0's @max_std_leaf &gt;= 0x1f.
+
+				For AMD CPUs, v2 topology enumeration is provided at leaf 0x80000026.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" last="0x5" name="Intel extended topology v2">
+				<desc>
+					Subleaf ID acts as the domain level specifier.  Clients should keep iterating on all
+					subleaves until hitting @domain_type = 0 (invalid).
+				</desc>
+				<eax>
+					<field name="X2APIC_ID_SHIFT" start="0" bits="5" desc="Bit width of this level (previous levels inclusive)" />
+				</eax>
+				<ebx>
+					<field name="DOMAIN_LCPUS_COUNT" start="0" bits="16" desc="Logical CPUs count across all instances of this domain" />
+				</ebx>
+				<ecx>
+					<field name="DOMAIN_LEVEL" start="0" bits="8" desc="This domain level (subleaf ID)" />
+					<field name="DOMAIN_TYPE" start="8" bits="8" desc="This domain type">
+						<value id="0x1" name="LOGICAL_CPU" desc="Logical CPU; smallest-scoped domain" />
+						<value id="0x2" name="CORE" desc="Core" />
+						<value id="0x3" name="MODULE" desc="Module" />
+						<value id="0x4" name="TILE" desc="Tile" />
+						<value id="0x5" name="DIE" desc="Die" />
+						<value id="0x6" name="DIE_GROUP" desc="Die group" />
+					</field>
+				</ecx>
+				<edx>
+					<field name="X2APIC_ID" start="0" bits="32" desc="x2APIC ID of current logical CPU" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x20" name="Intel HRESET (History Reset)">
+			<desc>
+				HRESET selectively resets the prediction history of current logical CPU. This CPUID
+				leaf enumerates the hardware components which supports selective prediction history
+				reset.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel HRESET (History Reset)">
+				<desc>Returns information about processor history reset when CPUID 07H.01H:HRESET[22] = 1.</desc>
+				<eax>
+					<field name="HRESET_NR_SUBLEAVES" start="0" bits="32" desc="CPUID 0x20 max subleaf + 1" />
+				</eax>
+				<ebx desc="Supported HRESET EAX bits / IA32_HRESET_ENABLE MSR bits">
+					<field name="HRESET_THREAD_DIRECTOR" start="0" bits="1" desc="Intel thread director HRESET" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x21" name="Intel TD (Trust Domain)">
+			<desc>
+				Intel TDX (Trust Domain Extensions) provides a new kind of virtual machine guest
+				called a Trust Domain (TD).  A TD runs in a CPU mode that is designed to protect the
+				confidentiality of its memory contents and its CPU state from other software,
+				including the host's hypervisor itself — unless explicitly shared by the TD.
+
+				This leaf is available if cpuid leaf 0x1 @guest_status is set and cpuid leaf 0x0
+				@max_std_leaf &gt;= 0x21.
+
+				Reference: Architecture Specification: Intel Trust Domain Extensions (Intel TDX)
+				Module, February 2023. Section 13.2., "Guest TD Run Time Environment Enumeration."
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel TD (Trust Domain)">
+				<desc>
+					If the returned vendor ID string is "IntelTDX    ", then the guest is running as a
+					Trust Domain (i.e., not a "legacy virtual machine" guest) and guest-side
+					TDCALL(TDG.VP.INFO) can be used to enumerate the TD execution environment.
+				</desc>
+				<eax />
+				<ebx>
+					<field name="TDX_VENDORID_0" start="0" bits="32" type="string" desc="TDX vendor ID string bytes 0 - 3" />
+				</ebx>
+				<ecx>
+					<field name="TDX_VENDORID_2" start="0" bits="32" type="string" desc="CPU vendor ID string bytes 8 - 11" />
+				</ecx>
+				<edx>
+					<field name="TDX_VENDORID_1" start="0" bits="32" type="string" desc="CPU vendor ID string bytes 4 - 7" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x23" name="Intel Architectural Performance Monitoring Extended (ArchPerfmonExt)">
+			<desc>
+				This leaf is valid iff cpuid leaf 0x7 @arch_perfmon_ext = 1.
+
+				The older PMU cpuid leaf 0xa only enumerates PMU resources available system-wide.
+				Conversely, this leaf provides a per-logical-CPU "true-view" enumeration of PMU
+				resources.  Hence, client code should invoke it on each logical CPU as the values can
+				differ between cores on hybrid Intel CPUs like Alder Lake.  Check leaf 0x1a for
+				Intel's hybrid CPUs identification.
+
+				Source: Intel Architecture Instruction Set Extensions and Future Features, March 2023.
+			</desc>
+			<vendor name="Intel" />
+			<subleaf id="0x0" name="Intel ArchPerfmonExt Main">
+				<desc>Returns architectural performance monitoring extended information.</desc>
+				<eax desc="Bitmap of valid cpuid leaf 0x23 subleaves">
+					<field name="SUBLEAF_1_COUNTERS" start="1" bits="1" desc="Subleaf 1, PMU counters bitmaps, is valid" />
+					<field name="SUBLEAF_3_EVENTS" start="3" bits="1" desc="Subleaf 3, PMU events bitmaps, is valid" />
+				</eax>
+				<ebx>
+					<field name="UNITMASK2" start="0" bits="1" desc="IA32_PERFEVTSELx MSRs UnitMask2" />
+					<field name="ZBIT" start="1" bits="1" desc="IA32_PERFEVTSELx MSRs Z-bit" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+			<subleaf id="0x1" name="Intel ArchPerfmonExt Counter Information">
+				<desc>Returns ArchPerfmonExt counter bitmaps.</desc>
+				<eax>
+					<field name="PMU_GP_COUNTERS_BITMAP" start="0" bits="32" desc="General-purpose PMU counters bitmap" />
+				</eax>
+				<ebx>
+					<field name="PMU_F_COUNTERS_BITMAP" start="0" bits="32" desc="Fixed PMU counters bitmap" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+			<subleaf id="0x2" name="Intel ArchPerfmonExt Auto Counter Reload">
+				<desc>Returns ArchPerfmonExt auto counter reload bitmaps.</desc>
+				<eax>
+					<field name="PMU_GP_RELOAD_BITMAP" start="0" bits="32" desc="General-purpose PMU reloadable counters bitmap" />
+				</eax>
+				<ebx>
+					<field name="PMU_F_RELOAD_BITMAP" start="0" bits="32" desc="Fixed PMU reloadable counters bitmap" />
+				</ebx>
+				<ecx>
+					<field name="PMU_GP_TRIGGER_BITMAP" start="0" bits="32" desc="General-purpose PMU triggerable counters bitmap" />
+				</ecx>
+				<edx>
+					<field name="PMU_F_TRIGGER_BITMAP" start="0" bits="32" desc="Fixed PMU triggerable counters bitmap" />
+				</edx>
+			</subleaf>
+			<subleaf id="0x3" name="Intel ArchPerfmonExt Events Bitmap">
+				<desc>For each bit n set in this field, the processor supports Architectural Performance Monitoring Event of index n.</desc>
+				<eax desc="True-view per logical-CPU PMU events bitmap">
+					<field name="CORE_CYCLES_EVT" start="0" bits="1" desc="Core cycles event" />
+					<field name="INSN_RETIRED_EVT" start="1" bits="1" desc="Instructions retired event" />
+					<field name="REF_CYCLES_EVT" start="2" bits="1" desc="Reference cycles event" />
+					<field name="LLC_REFS_EVT" start="3" bits="1" desc="Last-level cache references event" />
+					<field name="LLC_MISSES_EVT" start="4" bits="1" desc="Last-level cache misses event" />
+					<field name="BR_INSN_RET_EVT" start="5" bits="1" desc="Branch instruction retired event" />
+					<field name="BR_MISPR_EVT" start="6" bits="1" desc="Branch mispredict retired event" />
+					<field name="TD_SLOTS_EVT" start="7" bits="1" desc="Topdown slots event" />
+					<field name="TD_BACKEND_BOUND_EVT" start="8" bits="1" desc="Topdown backend bound event" />
+					<field name="TD_BAD_SPEC_EVT" start="9" bits="1" desc="Topdown bad speculation event" />
+					<field name="TD_FRONTEND_BOUND_EVT" start="10" bits="1" desc="Topdown frontend bound event" />
+					<field name="TD_RETIRING_EVT" start="11" bits="1" desc="Topdown retiring event" />
+				</eax>
+				<ebx />
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x40000000" name="Maximum Input for Hypervisor CPUID and Hypervisor ID">
+			<desc>???</desc>
+			<subleaf id="0x0" name="Maximum Input for Hypervisor CPUID and Hypervisor ID">
+				<desc>
+					Both Intel and AMD guarantees that the cpuid leaves range 0x40000000 =&gt; 0x400000ff
+					will not be used by current or future CPUs. It is a reserved range for hypervisors.
+				</desc>
+				<eax>
+					<field name="MAX_HYP_LEAF" start="0" bits="32" desc="Maximum hypervisor leaf" />
+				</eax>
+				<ebx>
+					<field name="HYPERVISOR_ID_0" start="0" bits="32" type="string" desc="Hypervisor ID string bytes 0 - 3" />
+				</ebx>
+				<ecx>
+					<field name="HYPERVISOR_ID_1" start="0" bits="32" type="string" desc="Hypervisor ID string bytes 4 - 7" />
+				</ecx>
+				<edx>
+					<field name="HYPERVISOR_ID_2" start="0" bits="32" type="string" desc="Hypervisor ID string bytes 8 - 11" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000000" name="Maximum Input for Extended CPUID and Vendor ID">
+			<desc>
+				Returns the highest value the processor recognizes for returning extended processor information.
+				The value is returned in the EAX register and is processor specific.
+			</desc>
+			<subleaf id="0x0" name="Maximum Input for Extended CPUID and Vendor ID">
+				<desc>
+					For AMD CPUs, the vendor ID string is a redundant copy of leaf 0's ID.
+					For Transmeta, it is the extended vendor ID string "TransmetaCPU".
+				</desc>
+				<eax>
+					<field name="MAX_EXT_LEAF" start="0" bits="32" desc="Maximum extended CPUID leaf" />
+				</eax>
+				<ebx>
+					<field name="CPU_VENDORID_0" start="0" bits="32" type="string" desc="Vendor ID string bytes 0 - 3" />
+				</ebx>
+				<ecx>
+					<field name="CPU_VENDORID_2" start="0" bits="32" type="string" desc="Vendor ID string bytes 8 - 11" />
+				</ecx>
+				<edx>
+					<field name="CPU_VENDORID_1" start="0" bits="32" type="string" desc="Vendor ID string bytes 4 - 7" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000001" name="Extended CPU features">
+			<desc>Returns information about extended processor signature and features bits.</desc>
+			<subleaf id="0x0" name="Extended CPU features">
+				<desc>Returns information about extended processor signature and features bits.</desc>
+				<eax desc="AMD/Transmeta-specific FMS (Family/Mode/Stepping)">
+					<field name="E_STEPPING_ID" start="0" bits="4" desc="Stepping ID">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_BASE_MODEL" start="4" bits="4" desc="Base processor model">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_BASE_FAMILY" start="8" bits="4" desc="Base processor family">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_BASE_TYPE" start="12" bits="2" desc="Base processor type (Transmeta)">
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_EXT_MODEL" start="16" bits="4" desc="Extended processor model">
+						<vendor name="AMD" />
+					</field>
+					<field name="E_EXT_FAMILY" start="20" bits="8" desc="Extended processor family">
+						<vendor name="AMD" />
+					</field>
+				</eax>
+				<ebx>
+					<field name="BRAND_ID" start="0" bits="16" desc="Brand ID" />
+					<field name="PKG_TYPE" start="28" bits="4" desc="Package type">
+						<value id="0x2" name="AM4" desc="AM4" />
+						<value id="0x4" name="SP5" desc="SP5" />
+					</field>
+				</ebx>
+				<ecx>
+					<field name="LAHF_LM" start="0" bits="1" desc="LAHF and SAHF in 64-bit mode">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="CMP_LEGACY" start="1" bits="1" desc="Multi-processing legacy mode (No HT)">
+						<vendor name="AMD" />
+					</field>
+					<field name="SVM" start="2" bits="1" desc="Secure Virtual Machine">
+						<vendor name="AMD" />
+					</field>
+					<field name="EXTAPIC" start="3" bits="1" desc="Extended APIC space">
+						<vendor name="AMD" />
+					</field>
+					<field name="CR8_LEGACY" start="4" bits="1" desc="LOCK MOV CR0 means MOV CR8">
+						<vendor name="AMD" />
+					</field>
+					<field name="LZCNT_ABM" start="5" bits="1" desc="LZCNT advanced bit manipulation">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="SSE4A" start="6" bits="1" desc="SSE4A support">
+						<vendor name="AMD" />
+					</field>
+					<field name="MISALIGNED_SSE" start="7" bits="1" desc="Misaligned SSE mode">
+						<vendor name="AMD" />
+					</field>
+					<field name="_3DNOW_PREFETCH" start="8" bits="1" desc="3DNow PREFETCH/PREFETCHW support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="OSVW" start="9" bits="1" desc="OS visible workaround">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="IBS" start="10" bits="1" desc="Instruction based sampling">
+						<vendor name="AMD" />
+					</field>
+					<field name="XOP" start="11" bits="1" desc="XOP: extended operation (AVX instructions)">
+						<vendor name="AMD" />
+					</field>
+					<field name="SKINIT" start="12" bits="1" desc="SKINIT/STGI support">
+						<vendor name="AMD" />
+					</field>
+					<field name="WDT" start="13" bits="1" desc="Watchdog timer support">
+						<vendor name="AMD" />
+					</field>
+					<field name="LWP" start="15" bits="1" desc="Lightweight profiling">
+						<vendor name="AMD" />
+					</field>
+					<field name="FMA4" start="16" bits="1" desc="4-operand FMA instruction">
+						<vendor name="AMD" />
+					</field>
+					<field name="TCE" start="17" bits="1" desc="Translation cache extension">
+						<vendor name="AMD" />
+					</field>
+					<field name="NODEID_MSR" start="19" bits="1" desc="NodeId MSR (0xc001100c)">
+						<vendor name="AMD" />
+					</field>
+					<field name="TBM" start="21" bits="1" desc="Trailing bit manipulations">
+						<vendor name="AMD" />
+					</field>
+					<field name="TOPOEXT" start="22" bits="1" desc="Topology Extensions (leaf 0x8000001d)">
+						<vendor name="AMD" />
+					</field>
+					<field name="PERFCTR_CORE" start="23" bits="1" desc="Core performance counter extensions">
+						<vendor name="AMD" />
+					</field>
+					<field name="PERFCTR_NB" start="24" bits="1" desc="NB/DF performance counter extensions">
+						<vendor name="AMD" />
+					</field>
+					<field name="DATA_BP_EXT" start="26" bits="1" desc="Data access breakpoint extension">
+						<vendor name="AMD" />
+					</field>
+					<field name="PERF_TSC" start="27" bits="1" desc="Performance time-stamp counter">
+						<vendor name="AMD" />
+					</field>
+					<field name="PERFCTR_LLC" start="28" bits="1" desc="LLC (L3) performance counter extensions">
+						<vendor name="AMD" />
+					</field>
+					<field name="MWAITX" start="29" bits="1" desc="MWAITX/MONITORX support">
+						<vendor name="AMD" />
+					</field>
+					<field name="ADDR_MASK_EXT" start="30" bits="1" desc="Breakpoint address mask extension (to bit 31)">
+						<vendor name="AMD" />
+					</field>
+				</ecx>
+				<edx>
+					<field name="E_FPU" start="0" bits="1" desc="Floating-Point Unit on-chip (x87)">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_VME" start="1" bits="1" desc="Virtual-8086 Mode Extensions">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_DE" start="2" bits="1" desc="Debugging Extensions">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_PSE" start="3" bits="1" desc="Page Size Extension">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_TSC" start="4" bits="1" desc="Time Stamp Counter">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_MSR" start="5" bits="1" desc="Model-Specific Registers (RDMSR and WRMSR support)">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="PAE" start="6" bits="1" desc="Physical Address Extensions">
+						<vendor name="AMD" />
+					</field>
+					<field name="MCE" start="7" bits="1" desc="Machine Check Exception">
+						<vendor name="AMD" />
+					</field>
+					<field name="CX8" start="8" bits="1" desc="CMPXCHG8B instruction">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="APIC" start="9" bits="1" desc="APIC on-chip">
+						<vendor name="AMD" />
+					</field>
+					<field name="SYSCALL" start="11" bits="1" desc="SYSCALL and SYSRET instructions">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="MTRR" start="12" bits="1" desc="Memory Type Range Registers">
+						<vendor name="AMD" />
+					</field>
+					<field name="PGE" start="13" bits="1" desc="Page Global Extensions">
+						<vendor name="AMD" />
+					</field>
+					<field name="MCA" start="14" bits="1" desc="Machine Check Architecture">
+						<vendor name="AMD" />
+					</field>
+					<field name="CMOV" start="15" bits="1" desc="Conditional Move Instruction">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="PAT" start="16" bits="1" desc="Page Attribute Table">
+						<vendor name="AMD" />
+					</field>
+					<field name="PSE36" start="17" bits="1" desc="Page Size Extension (36-bit)">
+						<vendor name="AMD" />
+					</field>
+					<field name="OBSOLETE_MP_BIT" start="19" bits="1" desc="Out-of-spec AMD Multiprocessing bit">
+						<vendor name="AMD" />
+					</field>
+					<field name="NX" start="20" bits="1" desc="No-execute page protection">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="MMXEXT" start="22" bits="1" desc="AMD MMX extensions">
+						<vendor name="AMD" />
+					</field>
+					<field name="E_MMX" start="23" bits="1" desc="MMX instructions">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="E_FXSR" start="24" bits="1" desc="FXSAVE and FXRSTOR instructions">
+						<vendor name="AMD" />
+					</field>
+					<field name="FXSR_OPT" start="25" bits="1" desc="FXSAVE and FXRSTOR optimizations">
+						<vendor name="AMD" />
+					</field>
+					<field name="PAGE1GB" start="26" bits="1" desc="1-GB large page support">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="RDTSCP" start="27" bits="1" desc="RDTSCP instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="LM" start="29" bits="1" desc="Long mode (x86-64, 64-bit support)">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="_3DNOWEXT" start="30" bits="1" desc="AMD 3DNow extensions">
+						<vendor name="AMD" />
+					</field>
+					<field name="_3DNOW" start="31" bits="1" desc="3DNow instructions">
+						<vendor name="AMD" />
+					</field>
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000002" name="CPU brand ID string, bytes 0 - 15">
+			<desc>Returns first 16 bytes of Processor Brand String.</desc>
+			<vendor name="Intel" />
+			<vendor name="AMD" />
+			<vendor name="Transmeta" />
+			<subleaf id="0x0" name="CPU brand ID string, bytes 0 - 15">
+				<desc>Returns first 16 bytes of Processor Brand String.</desc>
+				<eax>
+					<field name="CPU_BRANDID_0" start="0" bits="32" type="string" desc="CPU brand ID string, bytes 0 - 3" />
+				</eax>
+				<ebx>
+					<field name="CPU_BRANDID_1" start="0" bits="32" type="string" desc="CPU brand ID string, bytes 4 - 7" />
+				</ebx>
+				<ecx>
+					<field name="CPU_BRANDID_2" start="0" bits="32" type="string" desc="CPU brand ID string, bytes 8 - 11" />
+				</ecx>
+				<edx>
+					<field name="CPU_BRANDID_3" start="0" bits="32" type="string" desc="CPU brand ID string, bytes 12 - 15" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000003" name="CPU brand ID string, bytes 16 - 31">
+			<desc>Returns second 16 bytes of Processor Brand String.</desc>
+			<vendor name="Intel" />
+			<vendor name="AMD" />
+			<vendor name="Transmeta" />
+			<subleaf id="0x0" name="CPU brand ID string, bytes 16 - 31">
+				<desc>Returns second 16 bytes of Processor Brand String.</desc>
+				<eax>
+					<field name="CPU_BRANDID_4" start="0" bits="32" type="string" desc="CPU brand ID string bytes, 16 - 19" />
+				</eax>
+				<ebx>
+					<field name="CPU_BRANDID_5" start="0" bits="32" type="string" desc="CPU brand ID string bytes, 20 - 23" />
+				</ebx>
+				<ecx>
+					<field name="CPU_BRANDID_6" start="0" bits="32" type="string" desc="CPU brand ID string bytes, 24 - 27" />
+				</ecx>
+				<edx>
+					<field name="CPU_BRANDID_7" start="0" bits="32" type="string" desc="CPU brand ID string bytes, 28 - 31" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000004" name="CPU brand ID string, bytes 32 - 47">
+			<desc>Returns third 16 bytes of Processor Brand String.</desc>
+			<vendor name="Intel" />
+			<vendor name="AMD" />
+			<vendor name="Transmeta" />
+			<subleaf id="0x0" name="CPU brand ID string, bytes 32 - 47">
+				<desc>Returns third 16 bytes of Processor Brand String.</desc>
+				<eax>
+					<field name="CPU_BRANDID_8" start="0" bits="32" type="string" desc="CPU brand ID string, bytes 32 - 35" />
+				</eax>
+				<ebx>
+					<field name="CPU_BRANDID_9" start="0" bits="32" type="string" desc="CPU brand ID string, bytes 36 - 39" />
+				</ebx>
+				<ecx>
+					<field name="CPU_BRANDID_10" start="0" bits="32" type="string" desc="CPU brand ID string, bytes 40 - 43" />
+				</ecx>
+				<edx>
+					<field name="CPU_BRANDID_11" start="0" bits="32" type="string" desc="CPU brand ID string, bytes 44 - 47" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000005" name="AMD/Transmeta L1 cache and TLB">
+			<desc>Returns L1 cache and TLB information.</desc>
+			<subleaf id="0x0" name="AMD/Transmeta L1 cache and TLB">
+				<desc>Returns L1 cache and TLB information.</desc>
+				<eax desc="L1 TLB 2M/4M pages enumeration">
+					<field name="L1_ITLB_2M_4M_NENTRIES" start="0" bits="8" desc="L1 ITLB #entries, 2M and 4M pages" />
+					<field name="L1_ITLB_2M_4M_ASSOC" start="8" bits="8" desc="L1 ITLB associativity, 2M and 4M pages" />
+					<field name="L1_DTLB_2M_4M_NENTRIES" start="16" bits="8" desc="L1 DTLB #entries, 2M and 4M pages" />
+					<field name="L1_DTLB_2M_4M_ASSOC" start="24" bits="8" desc="L1 DTLB associativity, 2M and 4M pages" />
+				</eax>
+				<ebx desc=" L1 TLB 4K pages enumeration">
+					<field name="L1_ITLB_4K_NENTRIES" start="0" bits="8" desc="L1 ITLB #entries, 4K pages" />
+					<field name="L1_ITLB_4K_ASSOC" start="8" bits="8" desc="L1 ITLB associativity, 4K pages" />
+					<field name="L1_DTLB_4K_NENTRIES" start="16" bits="8" desc="L1 DTLB #entries, 4K pages" />
+					<field name="L1_DTLB_4K_ASSOC" start="24" bits="8" desc="L1 DTLB associativity, 4K pages" />
+				</ebx>
+				<ecx desc=" L1 data cache enumeration">
+					<field name="L1_DCACHE_LINE_SIZE" start="0" bits="8" desc="L1 dcache line size, in bytes" />
+					<field name="L1_DCACHE_NLINES" start="8" bits="8" desc="L1 dcache lines per tag" />
+					<field name="L1_DCACHE_ASSOC" start="16" bits="8" desc="L1 dcache associativity" />
+					<field name="L1_DCACHE_SIZE_KB" start="24" bits="8" desc="L1 dcache size, in KB" />
+				</ecx>
+				<edx desc=" L1 instruction cache enumeration">
+					<field name="L1_ICACHE_LINE_SIZE" start="0" bits="8" desc="L1 icache line size, in bytes" />
+					<field name="L1_ICACHE_NLINES" start="8" bits="8" desc="L1 icache lines per tag" />
+					<field name="L1_ICACHE_ASSOC" start="16" bits="8" desc="L1 icache associativity" />
+					<field name="L1_ICACHE_SIZE_KB" start="24" bits="8" desc="L1 icache size, in KB" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000006" name="(Mostly AMD) L2/L3 cache and TLB">
+			<desc>
+				This leaf is almost AMD-exclusive, except some of the L2 cache enumeration bits at
+				subleaf 0 ECX register.  For Intel CPUs though, clients code should favor leaf 0x4
+				(deterministic cache parameters) and leaf 0x18 (deterministic TLB parameters).
+			</desc>
+			<subleaf id="0x0" name="(Mostly AMD) L2/L3 cache and TLB">
+				<desc>Returns L2/L3 cache and TLB information</desc>
+				<eax desc="AMD L2 TLB 2M/4M pages enumeration">
+					<field name="L2_ITLB_2M_4M_NENTRIES" start="0" bits="12" desc="L2 iTLB #entries, 2M and 4M pages" />
+					<field name="L2_ITLB_2M_4M_ASSOC" start="12" bits="4" desc="L2 iTLB associativity, 2M and 4M pages" />
+					<field name="L2_DTLB_2M_4M_NENTRIES" start="16" bits="12" desc="L2 dTLB #entries, 2M and 4M pages" />
+					<field name="L2_DTLB_2M_4M_ASSOC" start="28" bits="4" desc="L2 dTLB associativity, 2M and 4M pages" />
+				</eax>
+				<ebx desc="AMD L2 TLB 4K pages enumeration">
+					<field name="L2_ITLB_4K_NENTRIES" start="0" bits="12" desc="L2 iTLB #entries, 4K pages" />
+					<field name="L2_ITLB_4K_ASSOC" start="12" bits="4" desc="L2 iTLB associativity, 4K pages" />
+					<field name="L2_DTLB_4K_NENTRIES" start="16" bits="12" desc="L2 dTLB #entries, 4K pages" />
+					<field name="L2_DTLB_4K_ASSOC" start="28" bits="4" desc="L2 dTLB associativity, 4K pages" />
+				</ebx>
+				<ecx desc="L2 cache enumeration">
+					<field name="L2_LINE_SIZE" start="0" bits="8" desc="L2 cache line size, in bytes">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="L2_NLINES" start="8" bits="4" desc="L2 cache number of lines per tag">
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="L2_ASSOC" start="12" bits="4" desc="L2 cache associativity">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+					<field name="L2_SIZE_KB" start="16" bits="16" desc="L2 cache size, in KB">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Transmeta" />
+					</field>
+				</ecx>
+				<edx desc="AMD L3 cache enumeration">
+					<field name="L3_LINE_SIZE" start="0" bits="8" desc="L3 cache line size, in bytes" />
+					<field name="L3_NLINES" start="8" bits="4" desc="L3 cache number of lines per tag" />
+					<field name="L3_ASSOC" start="12" bits="4" desc="L3 cache associativity" />
+					<field name="L3_SIZE_RANGE" start="18" bits="14" desc="L3 cache size range" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000007" name="CPU power management (mostly AMD) and AMD RAS">
+			<desc>Returns CPU power management and AMD RAS information.</desc>
+			<subleaf id="0x0" name="CPU power management (mostly AMD) and AMD RAS">
+				<desc>Returns CPU power management and AMD RAS information.</desc>
+				<eax />
+				<ebx desc="AMD RAS (Reliability, Availability, and Serviceability) enumeration">
+					<field name="MCA_OVERFLOW_RECOVERY" start="0" bits="1" desc="MCA overflow conditions not fatal" />
+					<field name="SUCCOR" start="1" bits="1" desc="Software containment of uncorrectable errors" />
+					<field name="HW_ASSERT" start="2" bits="1" desc="Hardware assert MSRs" />
+					<field name="SCALABLE_MCA" start="3" bits="1" desc="Scalable MCA (MCAX MSRs)" />
+				</ebx>
+				<ecx desc="Advanced power management features">
+					<field name="CPU_PWR_SAMPLE_RATIO" start="0" bits="32" desc="CPU power sample time ratio" />
+				</ecx>
+				<edx desc="Advanced power management features">
+					<field name="DIGITAL_TEMP" start="0" bits="1" desc="Digital temperature sensor">
+						<vendor name="AMD" />
+					</field>
+					<field name="POWERNOW_FREQ_ID" start="1" bits="1" desc="PowerNOW! frequency scaling" />
+					<field name="POWERNOW_VOLT_ID" start="2" bits="1" desc="PowerNOW! voltage scaling">
+						<vendor name="AMD" />
+					</field>
+					<field name="THERMAL_TRIP" start="3" bits="1" desc="THERMTRIP (Thermal Trip)">
+						<vendor name="AMD" />
+					</field>
+					<field name="HW_THERMAL_CONTROL" start="4" bits="1" desc="Hardware thermal control">
+						<vendor name="AMD" />
+					</field>
+					<field name="SW_THERMAL_CONTROL" start="5" bits="1" desc="Software thermal control">
+						<vendor name="AMD" />
+					</field>
+					<field name="_100MHZ_STEPS" start="6" bits="1" desc="100 MHz multiplier control">
+						<vendor name="AMD" />
+					</field>
+					<field name="HW_PSTATE" start="7" bits="1" desc="Hardware P-state control">
+						<vendor name="AMD" />
+					</field>
+					<field name="CONSTANT_TSC" start="8" bits="1" desc="TSC ticks at constant rate across all P and C states">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+						<vendor name="Centaur" />
+						<vendor name="Hygon" />
+						<vendor name="Zhaoxin" />
+					</field>
+					<field name="CORE_PERF_BOOST" start="9" bits="1" desc="Core performance boost">
+						<vendor name="AMD" />
+					</field>
+					<field name="EFF_FREQ_RO" start="10" bits="1" desc="Read-only effective frequency interface">
+						<vendor name="AMD" />
+					</field>
+					<field name="PROC_FEEDBACK" start="11" bits="1" desc="Processor feedback interface (deprecated)">
+						<vendor name="AMD" />
+					</field>
+					<field name="PROC_POWER_REPORTING" start="12" bits="1" desc="Processor power reporting interface">
+						<vendor name="AMD" />
+					</field>
+					<field name="CONNECTED_STANDBY" start="13" bits="1" desc="CPU Connected Standby support">
+						<vendor name="AMD" />
+					</field>
+					<field name="RAPL_INTERFACE" start="14" bits="1" desc="Runtime Average Power Limit interface">
+						<vendor name="AMD" />
+					</field>
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000008" name="CPU capacity parameters and extended feature flags (mostly AMD)">
+			<desc>Returns size or capacity of various architectural parameters that vary by implementation, as well as an extension to CPUID 80000001.</desc>
+			<subleaf id="0x0" name="CPU capacity parameters and extended feature flags (mostly AMD)">
+				<desc>Returns size or capacity of various architectural parameters that vary by implementation, as well as an extension to CPUID 80000001.</desc>
+				<eax desc="Long-mode address sizes">
+					<field name="PHYS_ADDR_BITS" start="0" bits="8" desc="Max physical address bits">
+						<vendor name="AMD" />
+						<vendor name="Intel" />
+					</field>
+					<field name="VIRT_ADDR_BITS" start="8" bits="8" desc="Max virtual address bits">
+						<vendor name="AMD" />
+						<vendor name="Intel" />
+					</field>
+					<field name="GUEST_PHYS_ADDR_BITS" start="16" bits="8" desc="Max nested-paging guest physical address bits">
+						<vendor name="AMD" />
+					</field>
+				</eax>
+				<ebx desc="Extended feature flags">
+					<field name="CLZERO" start="0" bits="1" desc="CLZERO instruction">
+						<vendor name="AMD" />
+					</field>
+					<field name="INSN_RETIRED_PERF" start="1" bits="1" desc="Instruction retired counter MSR">
+						<vendor name="AMD" />
+					</field>
+					<field name="XSAVE_ERR_PTR" start="2" bits="1" desc="XSAVE/XRSTOR always saves/restores FPU error pointers">
+						<vendor name="AMD" />
+					</field>
+					<field name="INVLPGB" start="3" bits="1" desc="INVLPGB broadcasts a TLB invalidate">
+						<vendor name="AMD" />
+					</field>
+					<field name="RDPRU" start="4" bits="1" desc="RDPRU (Read Processor Register at User level)">
+						<vendor name="AMD" />
+					</field>
+					<field name="MBA" start="6" bits="1" desc="Memory Bandwidth Allocation (AMD bit)">
+						<vendor name="AMD" />
+					</field>
+					<field name="MCOMMIT" start="8" bits="1" desc="MCOMMIT instruction">
+						<vendor name="AMD" />
+					</field>
+					<field name="WBNOINVD" start="9" bits="1" desc="WBNOINVD instruction">
+						<vendor name="Intel" />
+						<vendor name="AMD" />
+					</field>
+					<field name="IBPB" start="12" bits="1" desc="Indirect Branch Prediction Barrier">
+						<vendor name="AMD" />
+					</field>
+					<field name="WBINVD_INT" start="13" bits="1" desc="Interruptible WBINVD/WBNOINVD">
+						<vendor name="AMD" />
+					</field>
+					<field name="IBRS" start="14" bits="1" desc="Indirect Branch Restricted Speculation">
+						<vendor name="AMD" />
+					</field>
+					<field name="STIBP" start="15" bits="1" desc="Single Thread Indirect Branch Prediction mode">
+						<vendor name="AMD" />
+					</field>
+					<field name="IBRS_ALWAYS_ON" start="16" bits="1" desc="IBRS always-on preferred">
+						<vendor name="AMD" />
+					</field>
+					<field name="STIBP_ALWAYS_ON" start="17" bits="1" desc="STIBP always-on preferred">
+						<vendor name="AMD" />
+					</field>
+					<field name="IBRS_FAST" start="18" bits="1" desc="IBRS is preferred over software solution">
+						<vendor name="AMD" />
+					</field>
+					<field name="IBRS_SAME_MODE" start="19" bits="1" desc="IBRS provides same mode protection">
+						<vendor name="AMD" />
+					</field>
+					<field name="NO_EFER_LMSLE" start="20" bits="1" desc="Long-Mode Segment Limit Enable unsupported">
+						<vendor name="AMD" />
+					</field>
+					<field name="TLB_FLUSH_NESTED" start="21" bits="1" desc="INVLPGB RAX[5] bit can be set">
+						<vendor name="AMD" />
+					</field>
+					<field name="AMD_PPIN" start="23" bits="1" desc="Protected Processor Inventory Number">
+						<vendor name="AMD" />
+					</field>
+					<field name="AMD_SSBD" start="24" bits="1" desc="Speculative Store Bypass Disable">
+						<vendor name="AMD" />
+					</field>
+					<field name="VIRT_SSBD" start="25" bits="1" desc="virtualized SSBD (Speculative Store Bypass Disable)">
+						<vendor name="AMD" />
+					</field>
+					<field name="AMD_SSB_NO" start="26" bits="1" desc="SSBD is not needed (fixed in hardware)">
+						<vendor name="AMD" />
+					</field>
+					<field name="CPPC" start="27" bits="1" desc="Collaborative Processor Performance Control">
+						<vendor name="AMD" />
+					</field>
+					<field name="AMD_PSFD" start="28" bits="1" desc="Predictive Store Forward Disable">
+						<vendor name="AMD" />
+					</field>
+					<field name="BTC_NO" start="29" bits="1" desc="CPU not affected by Branch Type Confusion">
+						<vendor name="AMD" />
+					</field>
+					<field name="IBPB_RET" start="30" bits="1" desc="IBPB clears RSB/RAS too">
+						<vendor name="AMD" />
+					</field>
+					<field name="BRANCH_SAMPLING" start="31" bits="1" desc="Branch Sampling">
+						<vendor name="AMD" />
+					</field>
+				</ebx>
+				<ecx desc="CPU size identifiers">
+					<field name="CPU_NTHREADS" start="0" bits="8" desc="Number of physical threads - 1" />
+					<field name="APICID_COREID_LEN" start="12" bits="4" desc="Number of thread core ID bits (shift) in APIC ID" />
+					<field name="PERF_TSC_LEN" start="16" bits="2" desc="Performance time-stamp counter size">
+						<value id="0x0" name="TSC_40" desc="40 bits" />
+						<value id="0x1" name="TSC_48" desc="48 bits" />
+						<value id="0x2" name="TSC_56" desc="56 bits" />
+						<value id="0x3" name="TSC_64" desc="64 bits" />
+					</field>
+				</ecx>
+				<edx desc="Extended features size identifiers">
+					<field name="INVLPGB_MAX_PAGES" start="0" bits="16" desc="INVLPGB maximum page count" />
+					<field name="RDPRU_MAX_REG_ID" start="16" bits="16" desc="RDPRU max register ID (ECX input)" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x8000000A" name="AMD SVM (Secure Virtual Machine)">
+			<desc>Returns AMD SVM information.</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD SVM (Secure Virtual Machine)">
+				<desc>Returns AMD SVM information.</desc>
+				<eax>
+					<field name="SVM_VERSION" start="0" bits="8" desc="SVM revision number" />
+				</eax>
+				<ebx>
+					<field name="SVM_NASID" start="0" bits="32" desc="Number of address space identifiers (ASID)" />
+				</ebx>
+				<ecx>
+					<field name="PML" start="4" bits="1" desc="Page Modification Logging (PML)" />
+				</ecx>
+				<edx desc="SVM feature flags">
+					<field name="NESTED_PT" start="0" bits="1" desc="Nested paging" />
+					<field name="LBR_VIRT" start="1" bits="1" desc="LBR virtualization" />
+					<field name="SVM_LOCK" start="2" bits="1" desc="SVM lock" />
+					<field name="NRIP_SAVE" start="3" bits="1" desc="NRIP save support on #VMEXIT" />
+					<field name="TSC_RATE_MSR" start="4" bits="1" desc="MSR based TSC rate control" />
+					<field name="VMCB_CLEAN" start="5" bits="1" desc="VMCB clean bits support" />
+					<field name="FLUSH_BY_ASID" start="6" bits="1" desc="Flush by ASID + Extended VMCB TLB_Control" />
+					<field name="DECODE_ASSISTS" start="7" bits="1" desc="Decode Assists support" />
+					<field name="PAUSE_FILTER" start="10" bits="1" desc="Pause intercept filter" />
+					<field name="PF_THRESHOLD" start="12" bits="1" desc="Pause filter threshold" />
+					<field name="AVIC" start="13" bits="1" desc="Advanced virtual interrupt controller" />
+					<field name="V_VMSAVE_VMLOAD" start="15" bits="1" desc="Virtual VMSAVE/VMLOAD (nested virtualization)" />
+					<field name="V_GIF" start="16" bits="1" desc="Virtualize the Global Interrupt Flag" />
+					<field name="GMET" start="17" bits="1" desc="Guest mode execution trap" />
+					<field name="X2AVIC" start="18" bits="1" desc="Virtual x2APIC" />
+					<field name="SSS_CHECK" start="19" bits="1" desc="Supervisor Shadow Stack restrictions" />
+					<field name="V_SPEC_CTRL" start="20" bits="1" desc="Virtual SPEC_CTRL" />
+					<field name="RO_GPT" start="21" bits="1" desc="Read-Only guest page table support" />
+					<field name="H_MCE_OVERRIDE" start="23" bits="1" desc="Host MCE override" />
+					<field name="TLBSYNC_INT" start="24" bits="1" desc="TLBSYNC intercept + INVLPGB/TLBSYNC in VMCB" />
+					<field name="NMI_VIRT" start="25" bits="1" desc="NMI virtualization" />
+					<field name="IBS_VIRT" start="26" bits="1" desc="IBS Virtualization" />
+					<field name="EXT_LVT_OFF_CHG" start="27" bits="1" desc="Extended LVT offset fault change" />
+					<field name="SVME_ADDR_CHK" start="28" bits="1" desc="Guest SVME address check" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000019" name="AMD TLB characteristics for 1GB pages">
+			<desc>Returns AMD TLB characteristics.</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD TLB characteristics for 1GB pages">
+				<desc>Returns AMD TLB characteristics.</desc>
+				<eax desc="L1 TLB 1G-pages enumeration">
+					<field name="L1_ITLB_1G_NENTRIES" start="0" bits="12" desc="L1 iTLB #entries, 1G pages" />
+					<field name="L1_ITLB_1G_ASSOC" start="12" bits="4" desc="L1 iTLB associativity, 1G pages" />
+					<field name="L1_DTLB_1G_NENTRIES" start="16" bits="12" desc="L1 dTLB #entries, 1G pages" />
+					<field name="L1_DTLB_1G_ASSOC" start="28" bits="4" desc="L1 dTLB associativity, 1G pages" />
+				</eax>
+				<ebx desc="L2 TLB 1G-pages enumeration">
+					<field name="L2_ITLB_1G_NENTRIES" start="0" bits="12" desc="L2 iTLB #entries, 1G pages" />
+					<field name="L2_ITLB_1G_ASSOC" start="12" bits="4" desc="L2 iTLB associativity, 1G pages" />
+					<field name="L2_DTLB_1G_NENTRIES" start="16" bits="12" desc="L2 dTLB #entries, 1G pages" />
+					<field name="L2_DTLB_1G_ASSOC" start="28" bits="4" desc="L2 dTLB associativity, 1G pages" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x8000001A" name="AMD instruction optimizations">
+			<desc>Returns information on AMD optimized instructions.</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD instruction optimizations">
+				<desc>Returns information on AMD optimized instructions.</desc>
+				<eax desc="Performance optimizations">
+					<field name="FP_128" start="0" bits="1" desc="Internal FP/SIMD exec data path is 128-bits wide" />
+					<field name="MOVU_PREFERRED" start="1" bits="1" desc="SSE: MOVU* better than MOVL*/MOVH*" />
+					<field name="FP_256" start="2" bits="1" desc="internal FP/SSE exec data path is 256-bits wide" />
+				</eax>
+				<ebx />
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x8000001B" name="AMD IBS (Instruction-Based Sampling)">
+			<desc>
+				This leaf is valid if cpuid leaf 0x80000001's @ibs field is set.
+			</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD IBS (Instruction-Based Sampling)">
+				<desc>Returns information on AMD IBS.</desc>
+				<eax>
+					<field name="IBS_FLAGS" start="0" bits="1" desc="IBS feature flags" />
+					<field name="IBS_FETCH_SAMPLING" start="1" bits="1" desc="IBS fetch sampling" />
+					<field name="IBS_OP_SAMPLING" start="2" bits="1" desc="IBS execution sampling" />
+					<field name="IBS_RDWR_OP_COUNTER" start="3" bits="1" desc="IBS read/write of op counter" />
+					<field name="IBS_OP_COUNT" start="4" bits="1" desc="IBS OP counting mode" />
+					<field name="IBS_BRANCH_TARGET" start="5" bits="1" desc="IBS branch target address reporting" />
+					<field name="IBS_OP_COUNTERS_EXT" start="6" bits="1" desc="IBS IbsOpCurCnt/IbsOpMaxCnt extend by 7 bits" />
+					<field name="IBS_RIP_INVALID_CHK" start="7" bits="1" desc="IBS invalid RIP indication" />
+					<field name="IBS_OP_BRANCH_FUSE" start="8" bits="1" desc="IBS fused branch micro-op indication" />
+					<field name="IBS_FETCH_CTL_EXT" start="9" bits="1" desc="IBS Fetch Control Extended MSR" />
+					<field name="IBS_OP_DATA_4" start="10" bits="1" desc="IBS op data 4 MSR" />
+					<field name="IBS_L3_MISS_FILTER" start="11" bits="1" desc="IBS L3-miss filtering (Zen4+)" />
+				</eax>
+				<ebx />
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x8000001D" name="AMD deterministic cache parameters">
+			<desc>
+				This leaf is valid if cpuid leaf 0x80000001 @topoext (AMD topology extensions) is set
+				and cpuid leaf 0x80000000 @max_ext_leaf &gt;= 0x8000001d.
+
+				Intel CPUs support deterministic cache parameters enumeration through cpuid leaf 0x4
+				instead.
+			</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" last="0x1F" name="AMD determinstic cache parameters">
+				<desc>
+					Enumerate the subleaves, starting from subleaf 0, until @cache_type is Null.
+
+					Note that a subleaf index is only an ID for the cache object currently enumerated:
+					it is orthogonal to @cache_level. For example, due to the i/d cache split, L1 cache
+					is typically described by 2 subleaves.
+				</desc>
+				<eax>
+					<field name="CACHE_TYPE" start="0" bits="5" desc="Cache type field">
+						<value id="0x0" name="NULL_CACHE" desc="Null; no more caches" />
+						<value id="0x1" name="DATA_CACHE" desc="Data cache" />
+						<value id="0x2" name="INSTRUCTION_CACHE" desc="Instruction cache" />
+						<value id="0x3" name="UNIFIED_CACHE" desc="Unified cache" />
+					</field>
+					<field name="CACHE_LEVEL" start="5" bits="3" desc="Cache level (1-based)">
+						<value id="0x1" name="L1_CACHE" desc="L1 cache" />
+						<value id="0x2" name="L2_CACHE" desc="L2 cache" />
+						<value id="0x3" name="L3_CACHE" desc="L3 cache" />
+					</field>
+					<field name="CACHE_SELF_INIT" start="8" bits="1" desc="Self-initializing cache level" />
+					<field name="FULLY_ASSOCIATIVE" start="9" bits="1" desc="Fully-associative cache" />
+					<field name="NUM_THREADS_SHARING" start="14" bits="12" desc="Number of logical CPUs sharing cache" />
+				</eax>
+				<ebx>
+					<field name="CACHE_LINESIZE" start="0" bits="12" desc="System coherency line size (0-based)" />
+					<field name="CACHE_NPARTITIONS" start="12" bits="10" desc="Physical line partitions (0-based)" />
+					<field name="CACHE_NWAYS" start="22" bits="10" desc="Ways of associativity (0-based)" />
+				</ebx>
+				<ecx>
+					<field name="CACHE_NSETS" start="0" bits="31" desc="Cache number of sets (0-based)" />
+				</ecx>
+				<edx>
+					<field name="WBINVD_RLL_NO_GUARANTEE" start="0" bits="1" desc="WBINVD/INVD not guaranteed for Remote Lower-Level caches" />
+					<field name="LL_INCLUSIVE" start="1" bits="1" desc="Cache is inclusive of Lower-Level caches" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x8000001E" name="AMD CPU topology">
+			<desc>Returns basic information on CPU topology.</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD CPU topology">
+				<desc>Returns basic information on CPU topology.</desc>
+				<eax>
+					<field name="EXT_APIC_ID" start="0" bits="32" desc="Extended APIC ID" />
+				</eax>
+				<ebx desc="Core identifiers">
+					<field name="CORE_ID" start="0" bits="8" desc="Unique per-socket logical core unit ID" />
+					<field name="CORE_NTHREAS" start="8" bits="8" desc="#Threads per core (zero-based)" />
+				</ebx>
+				<ecx desc="Node identifiers">
+					<field name="NODE_ID" start="0" bits="8" desc="Node (die) ID of invoking logical CPU" />
+					<field name="NNODES_PER_SOCKET" start="8" bits="3" desc="#nodes in invoking logical CPU's package/socket" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x8000001F" name="AMD encrypted memory capabilities (SME/SEV)">
+			<desc>Returns information on AMD SME/SEV.</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD encrypted memory capabilities (SME/SEV)">
+				<desc>Returns information on AMD SME/SEV.</desc>
+				<eax desc="Secure Encryption flags">
+					<field name="SME" start="0" bits="1" desc="Secure Memory Encryption" />
+					<field name="SEV" start="1" bits="1" desc="Secure Encrypted Virtualization" />
+					<field name="VM_PAGE_FLUSH" start="2" bits="1" desc="VM Page Flush MSR" />
+					<field name="SEV_ENCRYPTED_STATE" start="3" bits="1" desc="SEV Encrypted State" />
+					<field name="SEV_NESTED_PAGING" start="4" bits="1" desc="SEV secure nested paging" />
+					<field name="VM_PERMISSION_LEVELS" start="5" bits="1" desc="VMPL" />
+					<field name="RPMQUERY" start="6" bits="1" desc="RPMQUERY instruction" />
+					<field name="VMPL_SSS" start="7" bits="1" desc="VMPL supervisor shadow stack" />
+					<field name="SECURE_TSC" start="8" bits="1" desc="Secure TSC" />
+					<field name="VIRT_TSC_AUX" start="9" bits="1" desc="Hardware virtualizes TSC_AUX" />
+					<field name="SME_COHERENT" start="10" bits="1" desc="Cache coherency enforcement across encryption domains" />
+					<field name="REQ_64BIT_HYPERVISOR" start="11" bits="1" desc="SEV guest mandates 64-bit hypervisor" />
+					<field name="RESTRICTED_INJECTION" start="12" bits="1" desc="Restricted Injection supported" />
+					<field name="ALTERNATE_INJECTION" start="13" bits="1" desc="Alternate Injection supported" />
+					<field name="DEBUG_SWAP" start="14" bits="1" desc="SEV-ES: Full debug state swap" />
+					<field name="DISALLOW_HOST_IBS" start="15" bits="1" desc="SEV-ES: Disallowing IBS use by the host" />
+					<field name="VIRT_TRANSPARENT_ENC" start="16" bits="1" desc="Virtual Transparent Encryption" />
+					<field name="VMGEXIT_PAREMETER" start="17" bits="1" desc="SEV_FEATURES: VmgexitParameter" />
+					<field name="VIRT_TOM_MSR" start="18" bits="1" desc="Virtual TOM MSR" />
+					<field name="VIRT_IBS" start="19" bits="1" desc="SEV-ES guests: IBS state virtualization" />
+					<field name="VMSA_REG_PROTECTION" start="24" bits="1" desc="VMSA register protection" />
+					<field name="SMT_PROTECTION" start="25" bits="1" desc="SMT protection" />
+					<field name="SVSM_PAGE_MSR" start="28" bits="1" desc="SVSM communication page MSR" />
+					<field name="NESTED_VIRT_SNP_MSR" start="29" bits="1" desc="VIRT_RMPUPDATE/VIRT_PSMASH MSRs" />
+				</eax>
+				<ebx desc="Secure Encryption flags (cont.)">
+					<field name="PTE_CBIT_POS" start="0" bits="6" desc="PTE bit number to enable memory encryption" />
+					<field name="PHYS_ADDR_REDUCTION_NBITS" start="6" bits="6" desc="Reduction of phys address space in bits" />
+					<field name="VMPL_COUNT" start="12" bits="4" desc="Number of VM permission levels (VMPL)" />
+				</ebx>
+				<ecx>
+					<field name="ENC_GUESTS_MAX" start="0" bits="32" desc="Max number of simultaneous encrypted guests" />
+				</ecx>
+				<edx>
+					<field name="MIN_SEV_ASID_NO_SEV_ES" start="0" bits="32" desc="Minimum ASID for SEV-enabled SEV-ES-disabled guest" />
+				</edx>
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000020" name="AMD PQoS (Platform QoS) extended features">
+			<desc>
+				AMD's Platform QoS (PQoS) is equivalent to Intel's Resource Director Technology (RDT).
+				For CAT L2/L3, AMD maintains enumeration compatibility with Intel through CPUID 0x10.
+				For MBA/SMBA, AMD CPUs declare this extended leaf instead.
+				AMD's Memory Bandwidth Enforcement (MBE) closely aligns with Intel's MBA. Thus, for
+				simplification, this document defaults to Intel's naming conventions.
+			</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="Platform QoS extended feature flags">
+				<desc>Subfunction 0 provides information about PQOS Extended feature capabilities.</desc>
+				<eax />
+				<ebx>
+					<field name="MBA" start="1" bits="1" desc="Memory Bandwidth Allocation support" />
+					<field name="SMBA" start="2" bits="1" desc="Slow Memory Bandwidth Allocation support" />
+					<field name="BMEC" start="3" bits="1" desc="Bandwidth Monitoring Event Configuration support" />
+					<field name="L3RR" start="4" bits="1" desc="L3 Range Reservation support" />
+					<field name="ABMC" start="5" bits="1" desc="Assignable Bandwidth Monitoring Counters" />
+					<field name="SDCIAE" start="6" bits="1" desc="Smart Data Cache Injection (SDCI) Allocation Enforcement" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+			<subleaf id="0x1" name="Memory Bandwidth Allocation (MBA) flags">
+				<desc>Subfunction 1 provides information about the L3MBE feature.</desc>
+				<eax>
+					<field name="MBA_LIMIT_LEN" start="0" bits="32" desc="MBA enforcement limit size" />
+				</eax>
+				<ebx />
+				<ecx />
+				<edx>
+					<field name="MBA_COS_MAX" start="0" bits="32" desc="MBA max Class of Service number (zero-based)" />
+				</edx>
+			</subleaf>
+			<subleaf id="0x2" name="Slow Memory Bandwidth Allocation (SMBA) flags">
+				<desc>Subfunction 2 provides information about the L3SMBE feature.</desc>
+				<eax>
+					<field name="SMBA_LIMIT_LEN" start="0" bits="32" desc="SMBA enforcement limit size" />
+				</eax>
+				<ebx />
+				<ecx />
+				<edx>
+					<field name="SMBA_COS_MAX" start="0" bits="32" desc="SMBA max Class of Service number (zero-based)" />
+				</edx>
+			</subleaf>
+			<subleaf id="0x3" name="Bandwidth Monitoring Event Configuration (BMEC) flags">
+				<desc>Subfunction 3 provides information about the BMEC feature.</desc>
+				<eax />
+				<ebx>
+					<field name="BMEC_NUM_EVENTS" start="0" bits="8" desc="BMEC number of bandwidth events available" />
+				</ebx>
+				<ecx desc="BMEC bandwidth sources that can be tracked">
+					<field name="BMEC_LOCAL_READS" start="0" bits="1" desc="Local NUMA reads can be tracked" />
+					<field name="BMEC_REMOTE_READS" start="1" bits="1" desc="Remote NUMA reads can be tracked" />
+					<field name="BMEC_LOCAL_NONTEMP_WR" start="2" bits="1" desc="Local NUMA non-temporal writes can be tracked" />
+					<field name="BMEC_REMOTE_NONTEMP_WR" start="3" bits="1" desc="Remote NUMA non-temporal writes can be tracked" />
+					<field name="BMEC_LOCAL_SLOW_MEM_RD" start="4" bits="1" desc="Local NUMA slow-memory reads can be tracked" />
+					<field name="BMEC_REMOTE_SLOW_MEM_RD" start="5" bits="1" desc="Remote NUMA slow-memory reads can be tracked" />
+					<field name="BMEC_ALL_DIRTY_VICTIMS" start="6" bits="1" desc="Dirty QoS victims to all types of memory can be tracked" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000021" name="AMD extended CPU features 2">
+			<desc>Returns AMD extended CPU features 2.</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD extended CPU features 2">
+				<desc>Returns AMD extended CPU features 2.</desc>
+				<eax>
+					<field name="NO_NESTED_DATA_BP" start="0" bits="1" desc="No nested data breakpoints" />
+					<field name="FSGS_NON_SERIALIZING" start="1" bits="1" desc="WRMSR to {FS,GS,KERNEL_GS}_BASE is non-serializing" />
+					<field name="LFENCE_SERIALIZING" start="2" bits="1" desc="LFENCE always serializing / synchronizes RDTSC" />
+					<field name="SMM_PAGE_CFG_LOCK" start="3" bits="1" desc="SMM paging configuration lock" />
+					<field name="NULL_SEL_CLR_BASE" start="6" bits="1" desc="Null selector clears base" />
+					<field name="UPPER_ADDR_IGNORE" start="7" bits="1" desc="EFER MSR Upper Address Ignore" />
+					<field name="AUTO_IBRS" start="8" bits="1" desc="EFER MSR Automatic IBRS" />
+					<field name="NO_SMM_CTL_MSR" start="9" bits="1" desc="SMM_CTL MSR not available" />
+					<field name="FSRS" start="10" bits="1" desc="Fast Short Rep STOSB" />
+					<field name="FSRC" start="11" bits="1" desc="Fast Short Rep CMPSB" />
+					<field name="PREFETCH_CTL_MSR" start="13" bits="1" desc="Prefetch control MSR" />
+					<field name="OPCODE_RECLAIM" start="16" bits="1" desc="Reserves opcode space" />
+					<field name="USER_CPUID_DISABLE" start="17" bits="1" desc="#GP when executing CPUID at CPL &gt; 0" />
+					<field name="EPSF" start="18" bits="1" desc="Enhanced Predictive Store Forwarding" />
+					<field name="WL_FEEDBACK" start="22" bits="1" desc="Workload-based heuristic feedback to OS" />
+					<field name="ERAPS" start="24" bits="1" desc="Enhanced Return Address Predictor Security" />
+					<field name="SBPB" start="27" bits="1" desc="Selective Branch Predictor Barrier" />
+					<field name="IBPB_BRTYPE" start="28" bits="1" desc="Branch predictions flushed from CPU branch predictor" />
+					<field name="SRSO_NO" start="29" bits="1" desc="No SRSO vulnerability" />
+					<field name="SRSO_UK_NO" start="30" bits="1" desc="No SRSO at user-kernel boundary" />
+					<field name="SRSO_MSR_FIX" start="31" bits="1" desc="MSR BP_CFG[BpSpecReduce] SRSO mitigation" />
+				</eax>
+				<ebx>
+					<field name="MICROCODE_PATCH_SIZE" start="0" bits="16" desc="Microcode patch size, in 16-byte units" />
+					<field name="RAP_SIZE" start="16" bits="8" desc="Return Address Predictor size" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000022" name="AMD extended performance monitoring">
+			<desc>Returns information on AMD extended performance monitoring.</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD extended performance monitoring">
+				<desc>Returns information on AMD extended performance monitoring.</desc>
+				<eax>
+					<field name="PERFMON_V2" start="0" bits="1" desc="Performance monitoring v2" />
+					<field name="LBR_V2" start="1" bits="1" desc="Last Branch Record v2 extensions (LBR Stack)" />
+					<field name="LBR_PMC_FREEZE" start="2" bits="1" desc="Freezing core performance counters / LBR Stack" />
+				</eax>
+				<ebx>
+					<field name="N_PMC_CORE" start="0" bits="4" desc="Number of core performance counters" />
+					<field name="LBR_V2_STACK_SIZE" start="4" bits="6" desc="Number of LBR stack entries" />
+					<field name="N_PMC_NORTHBRIDGE" start="10" bits="6" desc="Number of northbridge performance counters" />
+					<field name="N_PMC_UMC" start="16" bits="6" desc="Number of UMC performance counters" />
+				</ebx>
+				<ecx>
+					<field name="ACTIVE_UMC_BITMASK" start="0" bits="32" desc="Active UMCs bitmask" />
+				</ecx>
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000023" name="AMD multi-key encrypted memory">
+			<desc>Returns information on AMD multi-key encrypted memory.</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" name="AMD multi-key encrypted memory">
+				<desc>Returns information on AMD multi-key encrypted memory.</desc>
+				<eax>
+					<field name="MEM_HMK_MODE" start="0" bits="1" desc="MEM-HMK encryption mode" />
+				</eax>
+				<ebx>
+					<field name="MEM_HMK_AVAIL_KEYS" start="0" bits="16" desc="Total number of available encryption keys" />
+				</ebx>
+				<ecx />
+				<edx />
+			</subleaf>
+		</leaf>
+		<leaf id="0x80000026" name="AMD extended CPU topology">
+			<desc>
+				This leaf is valid if subleaf 0's @domain_lcpus_count &gt; 0.
+
+				AMD CPUs client code should use this leaf, instead of leaf 0xb, if available.  That
+				is, if leaf 0x80000000's @max_ext_leaf &gt;= 0x80000026.
+			</desc>
+			<vendor name="AMD" />
+			<subleaf id="0x0" last="0x3" name="AMD extended CPU topology">
+				<desc>
+					Subleaf ID acts as the domain level specifier.  Clients should keep iterating on all
+					subleaves until hitting a level with @domain_lcpus_count = 0.
+				</desc>
+				<eax>
+					<field name="X2APIC_ID_SHIFT" start="0" bits="5" desc="Bit width of this level (previous levels inclusive)" />
+					<field name="CORE_HAS_PWREFF_RANKING" start="29" bits="1" desc="This core has a power efficiency ranking" />
+					<field name="DOMAIN_HAS_HYBRID_CORES" start="30" bits="1" desc="This domain level has hybrid (E, P) cores" />
+					<field name="DOMAIN_CORE_COUNT_ASYMM" start="31" bits="1" desc="The 'Core' domain has asymmetric cores count" />
+				</eax>
+				<ebx>
+					<field name="DOMAIN_LCPUS_COUNT" start="0" bits="16" desc="Number of logical CPUs at this domain instance" />
+					<field name="CORE_PWREFF_RANKING" start="16" bits="8" desc="This core's static power efficiency ranking" />
+					<field name="CORE_NATIVE_MODEL_ID" start="24" bits="4" desc="This core's native model ID">
+						<value id="0x0" name="ZEN4" desc="Zen4 Core" />
+					</field>
+					<field name="CORE_TYPE" start="28" bits="4" desc="This core's type">
+						<value id="0x0" name="P_CORE" desc="Performance (P) core" />
+						<value id="0x1" name="E_CORE" desc="Efficiency (E) core" />
+					</field>
+				</ebx>
+				<ecx>
+					<field name="DOMAIN_LEVEL" start="0" bits="8" desc="This domain level (subleaf ID)" />
+					<field name="DOMAIN_TYPE" start="8" bits="8" desc="This domain type">
+						<value id="0x1" name="CORE_DOMAIN" desc="Core domain" />
+						<value id="0x2" name="COMPLEX_DOMAIN" desc="Complex domain" />
+						<value id="0x3" name="CCD_DOMAIN" desc="CCD (Die) domain" />
+						<value id="0x4" name="SOCKET_DOMAIN" desc="Socket domain" />
+					</field>
+				</ecx>
+				<edx>
+					<field name="X2APIC_ID" start="0" bits="32" desc="x2APIC ID of current logical CPU" />
+				</edx>
+			</subleaf>
+		</leaf>
+	</leafs>
+	<strings>
+		<string name="CPU_VENDORID">
+			<field cpuid="0x00000000" subleaf="0x00" name="CPU_VENDORID_0" />
+			<field cpuid="0x00000000" subleaf="0x00" name="CPU_VENDORID_1" />
+			<field cpuid="0x00000000" subleaf="0x00" name="CPU_VENDORID_2" />
+		</string>
+		<string name="VENDOR_BRAND">
+			<field cpuid="0x00000017" subleaf="0x01" name="VENDOR_BRAND_A" />
+			<field cpuid="0x00000017" subleaf="0x01" name="VENDOR_BRAND_B" />
+			<field cpuid="0x00000017" subleaf="0x01" name="VENDOR_BRAND_C" />
+			<field cpuid="0x00000017" subleaf="0x01" name="VENDOR_BRAND_D" />
+		</string>
+		<string name="TDX_VENDORID">
+			<field cpuid="0x00000021" subleaf="0x00" name="TDX_VENDORID_0" />
+			<field cpuid="0x00000021" subleaf="0x00" name="TDX_VENDORID_1" />
+			<field cpuid="0x00000021" subleaf="0x00" name="TDX_VENDORID_2" />
+		</string>
+		<string name="HYPERVISOR_ID">
+			<field cpuid="0x40000000" subleaf="0x00" name="HYPERVISOR_ID_0" />
+			<field cpuid="0x40000000" subleaf="0x00" name="HYPERVISOR_ID_1" />
+			<field cpuid="0x40000000" subleaf="0x00" name="HYPERVISOR_ID_2" />
+		</string>
+		<string name="CPU_BRANDID">
+			<field cpuid="0x80000002" subleaf="0x00" name="CPU_BRANDID_0" />
+			<field cpuid="0x80000002" subleaf="0x00" name="CPU_BRANDID_1" />
+			<field cpuid="0x80000002" subleaf="0x00" name="CPU_BRANDID_2" />
+			<field cpuid="0x80000002" subleaf="0x00" name="CPU_BRANDID_3" />
+			<field cpuid="0x80000003" subleaf="0x00" name="CPU_BRANDID_4" />
+			<field cpuid="0x80000003" subleaf="0x00" name="CPU_BRANDID_5" />
+			<field cpuid="0x80000003" subleaf="0x00" name="CPU_BRANDID_6" />
+			<field cpuid="0x80000003" subleaf="0x00" name="CPU_BRANDID_7" />
+			<field cpuid="0x80000004" subleaf="0x00" name="CPU_BRANDID_8" />
+			<field cpuid="0x80000004" subleaf="0x00" name="CPU_BRANDID_9" />
+			<field cpuid="0x80000004" subleaf="0x00" name="CPU_BRANDID_10" />
+			<field cpuid="0x80000004" subleaf="0x00" name="CPU_BRANDID_11" />
+		</string>
+	</strings>
+</root>

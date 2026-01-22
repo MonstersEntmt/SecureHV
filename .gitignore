@@ -5,3 +5,6 @@
 /.vscode/
 /.cache/
 /compile_commands.json
+
+# Python
+__pycache__/
