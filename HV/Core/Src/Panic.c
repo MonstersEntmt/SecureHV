@@ -22,14 +22,14 @@ void HVPanic(enum HVPanicReason reason, const char* message)
 void HVPanicFormattedV(enum HVPanicReason reason, const char* format, va_list vlist)
 {
 	static const char asciiArt[] =
-		" (                                 )           (\n"
-		" )\\ )                           ( /(           )\\ )\n"
-		"(()/(   (         (   (      (  )\\()) (   (   (()/(    )        (\n"
-		" /(_)) ))\\  (    ))\\  )(    ))\\((_)\\  )\\  )\\   /(_))( /(   (    )\\   (\n"
-		"(_))  /((_) )\\  /((_)(()\\  /((_)_((_)((_)((_) (_))  )(_))  )\\ )((_)  )\\\n"
-		"/ __|(_))  ((_)(_))(  ((_)(_)) | || |\\ \\ / /  | _ \\((_)_  _(_/( (_) ((_)\n"
-		"\\__ \\/ -_)/ _| | || || '_|/ -_)| __ | \\ V /   |  _// _` || ' \\))| |/ _|\n"
-		"|___/\\___|\\__|  \\_,_||_|  \\___||_||_|  \\_/    |_|  \\__,_||_||_| |_|\\__|";
+		"  (                                 )           (\n"
+		"  )\\ )                           ( /(           )\\ )\n"
+		" (()/(   (         (   (      (  )\\()) (   (   (()/(    )        (\n"
+		"  /(_)) ))\\  (    ))\\  )(    ))\\((_)\\  )\\  )\\   /(_))( /(   (    )\\   (\n"
+		" (_))  /((_) )\\  /((_)(()\\  /((_)_((_)((_)((_) (_))  )(_))  )\\ )((_)  )\\\n"
+		" / __|(_))  ((_)(_))(  ((_)(_)) | || |\\ \\ / /  | _ \\((_)_  _(_/( (_) ((_)\n"
+		" \\__ \\/ -_)/ _| | || || '_|/ -_)| __ | \\ V /   |  _// _` || ' \\))| |/ _|\n"
+		" |___/\\___|\\__|  \\_,_||_|  \\___||_||_|  \\_/    |_|  \\__,_||_||_| |_|\\__|";
 
 #if BUILD_IS_ARCH_X86_64
 	char cpuVendor[12];
@@ -49,7 +49,7 @@ void HVPanicFormattedV(enum HVPanicReason reason, const char* format, va_list vl
 	va_list vlist2;
 	va_copy(vlist2, vlist);
 	printf(
-		"%s\n"
+		"\n%s\n\n"
 		"SecureHV Panic...\n"
 		"Crash is on CPU %d. Reason %s.\n"
 		"Currently running on a %s.\n"

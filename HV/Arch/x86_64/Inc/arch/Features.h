@@ -1,19 +1,11 @@
 #pragma once
 
+#include <arch/Features.h>
 #include <stddef.h>
 #include <stdint.h>
 
-struct AVX512Extensions
+struct SSEExtensions
 {
-	uint8_t CD : 1;
-	uint8_t DQ : 1;
-	uint8_t BW : 1;
-};
-
-struct CPUFeatures
-{
-	uint8_t FXSAVE : 1;
-	uint8_t XSAVE  : 1;
 	uint8_t SSE1   : 1;
 	uint8_t SSE2   : 1;
 	uint8_t SSE3   : 1;
@@ -21,15 +13,38 @@ struct CPUFeatures
 	uint8_t SSE4_1 : 1;
 	uint8_t SSE4_2 : 1;
 	uint8_t SSE4A  : 1;
-	uint8_t AVX    : 1;
-	uint8_t AVX2   : 1;
-	uint8_t AVX512 : 1;
-	uint8_t ERMSB  : 1;
-	uint8_t XOP    : 1;
-	uint8_t FMA    : 1;
-	uint8_t FMA4   : 1;
+};
 
-	struct AVX512Extensions AVX512Exts;
+struct AVXExtensions
+{
+	uint8_t AVX                : 1;
+	uint8_t AVX2               : 1;
+	uint8_t AVX512F            : 1;
+	uint8_t AVX512DQ           : 1;
+	uint8_t AVX512IFMA         : 1;
+	uint8_t AVX512PF           : 1;
+	uint8_t AVX512ER           : 1;
+	uint8_t AVX512CD           : 1;
+	uint8_t AVX512BW           : 1;
+	uint8_t AVX512VL           : 1;
+	uint8_t AVX512VBMI         : 1;
+	uint8_t AVX512VBMI2        : 1;
+	uint8_t AVX512VNNI         : 1;
+	uint8_t AVX512BITALG       : 1;
+	uint8_t AVX512VPOPCNTDQ    : 1;
+	uint8_t AVX5124VNNIW       : 1;
+	uint8_t AVX5124VFMAPS      : 1;
+	uint8_t AVX512VP2INTERSECT : 1;
+	uint8_t AVX512FP16 : 1;
+	uint8_t AVX512BF16 : 1;
+};
+
+struct CPUFeatures
+{
+	struct SSEExtensions SSE;
+	struct AVXExtensions AVX;
+	uint8_t              ERMSB : 1;
+	uint8_t              FMA   : 1;
 };
 
 extern struct CPUFeatures g_Features;
