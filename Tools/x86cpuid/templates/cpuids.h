@@ -19,8 +19,28 @@
 		  : "=a"(__eax), "=r"(__ebx), "=c"(__ecx), "=d"(__edx)     \
 		  : "0"(__leaf), "2"(__count))
 
+static inline void cpuid(uint32_t leaf, uint32_t* eax, uint32_t* ebx, uint32_t* ecx, uint32_t* edx)
+{
+	uint32_t tEax, tEbx, tEcx, tEdx;
+	__cpuid(leaf, tEax, tEbx, tEcx, tEdx);
+	if (eax) *eax = tEax;
+	if (ebx) *ebx = tEbx;
+	if (ecx) *ecx = tEcx;
+	if (edx) *edx = tEdx;
+}
+
+static inline void cpuid_count(uint32_t leaf, uint32_t count, uint32_t* eax, uint32_t* ebx, uint32_t* ecx, uint32_t* edx)
+{
+	uint32_t tEax, tEbx, tEcx, tEdx;
+	__cpuid_count(leaf, count, tEax, tEbx, tEcx, tEdx);
+	if (eax) *eax = tEax;
+	if (ebx) *ebx = tEbx;
+	if (ecx) *ecx = tEcx;
+	if (edx) *edx = tEdx;
+}
+
 {% macro structField field %}
-	uint32_t {{ field.name }} : {{ field.bits }};{% if len(field.desc) > 0 %} // {{ field.desc }}{% endif %}
+	uint32_t {{ field.name }}{{ f" : {field.bits}" if field.bits != 32 else "" }};{% if len(field.desc) > 0 %} // {{ field.desc }}{% endif %}
 {% endmacro %}
 {% macro structFields fieldName, fieldDesc, fields %}
 // {{ fieldName }}{% if len(fieldDesc) > 0 %} {{ fieldDesc }}{% endif %}
@@ -47,7 +67,7 @@ enum {{ structName }}_{{ field.name }}
 //-{{ '-' * barlen }}
 //+CPUID 0x{{ f"{leaf.id:08X}" }} {{ leaf.name }}
 	{% for line in leaf.desc.splitlines() %}
-// {{ line }}
+// {{ line.strip() }}  
 	{% endfor %}
 //-{{ '-' * barlen }}
 
@@ -58,7 +78,7 @@ enum {{ structName }}_{{ field.name }}
 // Subleaf 0x{{ f"{subleaf.id:02X}" }} {{ subleaf.name }}
 		{% endif %}
 		{% for line in subleaf.desc.splitlines() %}
-// {{ line }}
+// {{ line.strip() }}  
 		{% endfor %}
 		{% var structName = f"CPUID_0x{leaf.id:08X}_0x{subleaf.id:02X}_0x{subleaf.lastID:02X}" if subleaf.lastID != subleaf.id else f"CPUID_0x{leaf.id:08X}_0x{subleaf.id:02X}" %}
 struct {{ structName }}
@@ -72,6 +92,13 @@ struct {{ structName }}
 		{{ fieldEnums(structName, subleaf.ebx.fields) }}
 		{{ fieldEnums(structName, subleaf.ecx.fields) }}
 		{{ fieldEnums(structName, subleaf.edx.fields) }}
+
+static inline struct {{ structName }} get{{ structName }}({{ "uint32_t count" if subleaf.lastID != subleaf.id else "" }})
+{
+	struct {{ structName }} leaf;
+	cpuid_count(0x{{ f"{leaf.id:08X}" }}, 0x{{ f"{subleaf.id:02X}" }}{{ " + count" if subleaf.lastID != subleaf.id else "" }}, (uint32_t*) &leaf, (uint32_t*) &leaf + 1, (uint32_t*) &leaf + 2, (uint32_t*) &leaf + 3);
+	return leaf;
+}
 	{% endfor %}
 
 //-{{ '-' * barlen }}
@@ -88,3 +115,21 @@ struct CPUIDS
 	{% endfor %}
 {% endfor %}
 };
+
+static inline struct CPUIDS getCPUIDS()
+{
+	struct CPUIDS cpuids;
+{% for leaf in leafs %}
+	{% for subleaf in leaf.subleafs %}
+		{% var structName = f"CPUID_0x{leaf.id:08X}_0x{subleaf.id:02X}_0x{subleaf.lastID:02X}" if subleaf.lastID != subleaf.id else f"CPUID_0x{leaf.id:08X}_0x{subleaf.id:02X}" %}
+		{% if subleaf.lastID != subleaf.id %}
+			{% for i in range(1 + subleaf.lastID - subleaf.id) %}
+	cpuids.{{ structName }}[{{ i }}] = get{{ structName }}({{ i }});
+			{% endfor %}
+		{% else %}
+	cpuids.{{ structName }} = get{{ structName }}();
+		{% endif %}
+	{% endfor %}
+{% endfor %}
+	return cpuids;
+}

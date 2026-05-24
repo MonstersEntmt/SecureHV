@@ -1,11 +1,11 @@
-IMGGEN_CPP_SRCS := $(shell find ImgGen/Src/ -name '*.cpp')
+IMGGEN_CPP_SRCS := $(shell find Tools/ImgGen/Src/ -name '*.cpp')
 IMGGEN_CPP_OBJS := $(IMGGEN_CPP_SRCS:%=$(OBJDIR)/%.o)
 
 OUTPUT_DIRS += $(dir $(IMGGEN_CPP_OBJS))
 OUTPUT_DIRS += $(BINDIR)/
 
-IMGGEN_CXXFLAGS   := -std=c++23 -IImgGen/Src $(CONFIG_CXXFLAGS)
-IMGGEN_LDCXXFLAGS := $(CONFIG_LDCXXFLAGS) #-fuse-ld=lld
+IMGGEN_CXXFLAGS   := -std=c++23 -ITools/ImgGen/Src $(CONFIG_CXXFLAGS)
+IMGGEN_LDCXXFLAGS := $(CONFIG_LDCXXFLAGS)
 
 DEFINITION_FILES += $(IMGGEN_CPP_OBJS:%.o=%.d)
 

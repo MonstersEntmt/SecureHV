@@ -1,6 +1,5 @@
 #pragma once
 
-#include <arch/Features.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -33,10 +32,10 @@ struct AVXExtensions
 	uint8_t AVX512BITALG       : 1;
 	uint8_t AVX512VPOPCNTDQ    : 1;
 	uint8_t AVX5124VNNIW       : 1;
-	uint8_t AVX5124VFMAPS      : 1;
+	uint8_t AVX5124FMAPS       : 1;
 	uint8_t AVX512VP2INTERSECT : 1;
-	uint8_t AVX512FP16 : 1;
-	uint8_t AVX512BF16 : 1;
+	uint8_t AVX512FP16         : 1;
+	uint8_t AVX512BF16         : 1;
 };
 
 struct CPUFeatures
@@ -45,7 +44,11 @@ struct CPUFeatures
 	struct AVXExtensions AVX;
 	uint8_t              ERMSB : 1;
 	uint8_t              FMA   : 1;
+
+	size_t XSaveSize;
+
+	char Vendor[13];
+	char Brand[49];
 };
 
 extern struct CPUFeatures g_Features;
-extern size_t             g_XSaveSize;

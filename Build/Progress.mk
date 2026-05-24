@@ -1,8 +1,13 @@
-COUNTFILE ?= $(OBJDIR)/Count
+PROGRESS_TOTAL :=
+MAKEARGS       += PROGRESS_TOTAL
+
+COUNTFILE := Bin/Count
 ifndef PROGRESS
-TOTAL := $(shell $(MAKE) $(MAKECMDGOALS) CONFIG=$(CONFIG) ARCH=$(ARCH) --no-print-directory -nrRf $(firstword $(MAKEFILE_LIST)) PROGRESS="COUNTTHIS" | grep -c "COUNTTHIS")
+ifeq ($(PROGRESS_TOTAL),)
+PROGRESS_TOTAL := $(shell $(call MAKESAFE,$(MAKECMDGOALS) -nrR PROGRESS="COUNTTHIS") | grep -c "COUNTTHIS")
 $(shell rm -f "$(COUNTFILE)")
+endif
 define PROGRESS
-$(PROGRESS_SH) "$(COUNTFILE)" $(TOTAL) $(1)
+python3 Build/Progress.py "$(COUNTFILE)" $(PROGRESS_TOTAL) $(1)
 endef
 endif

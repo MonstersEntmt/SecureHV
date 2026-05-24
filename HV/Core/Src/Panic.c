@@ -1,10 +1,11 @@
 #include "Panic.h"
 #include "Build.h"
+#include <arch/Features.h>
 #include <stdint.h>
 #include <stdio.h>
 
 #if BUILD_IS_ARCH_X86_64
-	#include <arch/cpuid.h>
+	#include <arch/features.h>
 #endif
 
 static const char* const s_ReasonStrings[] = {
@@ -32,16 +33,11 @@ void HVPanicFormattedV(enum HVPanicReason reason, const char* format, va_list vl
 		" |___/\\___|\\__|  \\_,_||_|  \\___||_||_|  \\_/    |_|  \\__,_||_||_| |_|\\__|";
 
 #if BUILD_IS_ARCH_X86_64
-	char cpuVendor[12];
-	cpuid(0, nullptr, (uint32_t*) &cpuVendor[0], (uint32_t*) &cpuVendor[8], (uint32_t*) &cpuVendor[4]);
-
-	char brand[48];
-	cpuid(0x8000'0002, (uint32_t*) &brand[0], (uint32_t*) &brand[4], (uint32_t*) &brand[8], (uint32_t*) &brand[12]);
-	cpuid(0x8000'0003, (uint32_t*) &brand[16], (uint32_t*) &brand[20], (uint32_t*) &brand[24], (uint32_t*) &brand[28]);
-	cpuid(0x8000'0004, (uint32_t*) &brand[32], (uint32_t*) &brand[36], (uint32_t*) &brand[40], (uint32_t*) &brand[44]);
+	// const char* cpuVendor = g_Features.Vendor;
+	const char* cpuBrand = g_Features.Brand;
 #else
-	const char cpuVendor[] = "Unknown";
-	const char brand[]     = "Unknown";
+	// const char* cpuVendor = "Unknown";
+	const char* cpuBrand = "Unknown";
 #endif
 
 	const char* reasonString = reason >= 0 && reason <= HVPanicBadBoot ? s_ReasonStrings[reason] : "Unknown";
@@ -58,7 +54,7 @@ void HVPanicFormattedV(enum HVPanicReason reason, const char* format, va_list vl
 		asciiArt,
 		0,
 		reasonString,
-		brand,
+		cpuBrand,
 		format,
 		(va_list*) &vlist2);
 	va_end(vlist2);
