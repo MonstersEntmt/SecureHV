@@ -5,7 +5,8 @@
 enum HVPanicReason
 {
 	HVPanicCPUException,
-	HVPanicBadBoot
+	HVPanicBadBoot,
+	HVPanicInvalidState,
 };
 
 [[noreturn]] void HVPanic(enum HVPanicReason reason, const char* message);

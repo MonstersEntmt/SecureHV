@@ -147,7 +147,7 @@ void ArchDetectAndEnableFeatures(void)
 		"    .4FMAPS       %b\n"
 		"    .VP2INTERSECT %b\n"
 		"    .FP16         %b\n"
-		"    .BF16         %b\n",
+		"    .BF16         %b",
 		g_Features.Vendor,
 		g_Features.Brand,
 		g_Features.XSaveSize,

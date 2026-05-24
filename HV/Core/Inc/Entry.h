@@ -32,6 +32,10 @@ struct EntryParams
 {
 	size_t                    MemoryMapCount;
 	struct PMMMemoryMapEntry* MemoryMap;
+
+	void* ACPI_RSDP;
+	void* DTB;
+	void* SMBIOS;
 };
 
 extern struct EntryParams* g_EntryParams;

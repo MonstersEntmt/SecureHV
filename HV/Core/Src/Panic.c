@@ -10,7 +10,8 @@
 
 static const char* const s_ReasonStrings[] = {
 	"CPU Exception",
-	"Bad Boot"
+	"Bad Boot",
+	"Invalid State"
 };
 
 extern void CPUHalt(void);
@@ -40,7 +41,7 @@ void HVPanicFormattedV(enum HVPanicReason reason, const char* format, va_list vl
 	const char* cpuBrand = "Unknown";
 #endif
 
-	const char* reasonString = reason >= 0 && reason <= HVPanicBadBoot ? s_ReasonStrings[reason] : "Unknown";
+	const char* reasonString = reason >= 0 && reason <= HVPanicInvalidState ? s_ReasonStrings[reason] : "Unknown";
 
 	va_list vlist2;
 	va_copy(vlist2, vlist);
